@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Vela is a multilingual web proxy for public pages. View a site, read an article, or keep your favorite links close.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'sha256-2h5XbIvQ8dE+D+8DpolGao4wk529D8wiCHd5kzmYz0s='; style-src 'unsafe-inline'; img-src data: https://proxy.cors.dev; connect-src https://proxy.cors.dev https://r.jina.ai https://discord.com/api/v10/invites/; frame-src 'self' about: https://www.youtube-nocookie.com/embed/ https://open.spotify.com/embed/ https://www.instagram.com https://www.tiktok.com/player/v1/ https://discord.com/widget https://embed.reddit.com/r/; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'sha256-NcB2AO9AkzZE1BaH7cqAKXOrQ0LB2l+mMi37dI09L/Q='; style-src 'unsafe-inline'; img-src data: https://proxy.cors.dev; connect-src https://proxy.cors.dev https://r.jina.ai https://discord.com/api/v10/invites/; frame-src 'self' about: https://www.youtube-nocookie.com/embed/ https://open.spotify.com/embed/ https://www.instagram.com https://www.tiktok.com/player/v1/ https://discord.com/widget https://embed.reddit.com/r/; object-src 'none'; form-action 'none'">
 <title>Vela · Web Proxy</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2052%2048%22%20width%3D%2248%22%20height%3D%2244%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22pl%22%20x1%3D%228%22%20x2%3D%2240%22%20y1%3D%225%22%20y2%3D%2243%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%23ffcd8b%22%2F%3E%3Cstop%20offset%3D%22.49%22%20stop-color%3D%22%23ff8559%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fb5339%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2224%22%20r%3D%2217%22%20fill%3D%22url(%23pl)%22%2F%3E%3Cpath%20d%3D%22M8%2026C-6%2043%2019%2035%2034%2026%2041%2022%2045%2018%2046%2014%22%20stroke%3D%22%230b0d19%22%20stroke-width%3D%224.5%22%2F%3E%3Cpath%20d%3D%22M10%2023C-11%2045%2022%2034%2039%2022%2052%2013%2052%208%2040%2012%22%20stroke%3D%22%23ff9465%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M13%2028C23%2024%2030%2019%2037%2013L30%2028L26%2024L13%2028Z%22%20fill%3D%22%23fff1e5%22%20opacity%3D%22.95%22%2F%3E%3C%2Fsvg%3E">
 <style>*{box-sizing:border-box}
@@ -363,6 +363,11 @@ input[type=checkbox]:checked{background:#f48a5a}input[type=checkbox]:checked::af
 @media(max-width:365px){
  #viewer .viewerTools .engine .modeName.automatic{max-width:62px;}
 }
+
+#navigate button.external{width:auto;max-width:48%;color:#ffb48d;font-size:.8rem;padding:0 8px;line-height:1.15}
+#navigate button.external .ic{width:15px;height:15px}
+.go.external{max-width:48%;white-space:normal;line-height:1.15;font-size:1rem}
+@media(max-width:720px){.go.external{font-size:.87rem;max-width:42%;padding-inline:9px}}
 </style>
 </head>
 <body>
@@ -512,6 +517,7 @@ input[type=checkbox]:checked{background:#f48a5a}input[type=checkbox]:checked::af
   // client/languages.js
   var languages = { en: "English", ja: "日本語", es: "Español", ko: "한국어", zh: "简体中文", fr: "Français", de: "Deutsch", pt: "Português" };
   var rows = `
+browserInfo|This app needs browser storage. Open it directly on its own site.|このアプリにはブラウザの保存領域が必要です。元サイトで直接開いてください。|Esta aplicación necesita almacenamiento del navegador. Ábrela en su sitio original.|이 앱은 브라우저 저장 공간이 필요합니다. 원래 사이트에서 직접 여세요.|此应用需要浏览器存储空间。请直接在原网站打开。|Cette application utilise le stockage du navigateur. Ouvrez-la sur le site d’origine.|Diese App benötigt Browserspeicher. Öffne sie direkt auf der Originalseite.|Este app precisa do armazenamento do navegador. Abra-o no site original.
 auto|Auto|自動|Auto|자동|自动|Auto|Auto|Auto
 autoSubtitle|Auto reads pages through a proxy and connects directly for games and media.|記事はプロキシ経由で表示し、ゲームやメディアは自動で直接接続します。|Auto lee páginas mediante un proxy y conecta directamente para juegos y multimedia.|일반 페이지는 프록시를 통해, 게임과 미디어는 자동으로 직접 연결합니다.|自动模式通过代理阅读网页，直接连接游戏和媒体网站。|Le mode Auto lit les pages via un proxy et se connecte directement aux jeux et médias.|Auto lädt Seiten per Proxy und verbindet Spiele und Medien direkt.|O modo Auto lê páginas via proxy e acessa jogos e mídia diretamente.
 autoModeInfo|Choose a view for each URL. Games, apps that need JavaScript and supported media previews can connect directly to the original site, which sees your IP address.|URLごとに表示方法を選びます。ゲームやJavaScriptが必要なアプリ、対応メディアのプレビューは元サイトに直接接続するため、接続先にIPアドレスが伝わります。|Elige una vista para cada URL. Los juegos, las aplicaciones con JavaScript y las vistas previas compatibles pueden conectarse directamente al sitio original, que verá tu IP.|URL별로 보기를 선택합니다. 게임, JavaScript가 필요한 앱과 지원되는 미리보기는 원래 사이트에 직접 연결될 수 있으며 IP 주소가 전달됩니다.|为每个网址选择显示方式。游戏、依赖 JavaScript 的应用和支持的媒体预览可能直连原网站，对方会看到你的 IP 地址。|Choisit une vue pour chaque URL. Les jeux, les applications nécessitant JavaScript et les aperçus pris en charge peuvent se connecter directement au site d’origine, qui verra votre IP.|Wählt die Ansicht für jede URL. Spiele, Apps mit JavaScript und unterstützte Medienvorschauen können direkt auf die ursprüngliche Website zugreifen. Sie sieht dann deine IP-Adresse.|Escolhe a exibição para cada URL. Jogos, apps que exigem JavaScript e prévias compatíveis podem se conectar diretamente ao site original, que verá seu IP.
@@ -771,6 +777,9 @@ storage|Changes will last until this page closes.|変更はページを閉じる
     if (saved.mode === "reader") return "reader";
     if (!available || saved.mode === "page" && saved.routingVersion === 2) return "page";
     return "auto";
+  }
+  function browserOnly(u3, mode2) {
+    return mode2 === "auto" && u3?.href === "https://excalidraw.com/";
   }
   function initialMode(u3, mode2, available = true) {
     if (mode2 !== "auto") return mode2;
@@ -2829,7 +2838,7 @@ Please report this to https://github.com/markedjs/marked.`, e) {
   var selectedMode = () => liveSession ? "interactive" : prefs.mode;
   var dedicated = (u3) => !!u3 && !!(signInLink(u3) || youtubeRoute(u3) || searchPage(u3) || serviceRoute(u3));
   var loginDetected = false;
-  var directView = () => loginDetected || dedicated(current);
+  var directView = () => loginDetected || dedicated(current) || browserOnly(current, selectedMode());
   var provider = (m2) => m2 === "auto" ? t("auto") : m2 === "interactive" ? t("ytDirectLabel") : m2 === "reader" ? "Jina Reader" : "cors.dev";
   var viewMode = () => !current ? "home" : directView() ? "direct" : activeMode;
   function toast(msg) {
@@ -2862,6 +2871,7 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     $$(".provider").forEach((el) => el.textContent = provider(selectedMode()));
     $2(".subtitle").textContent = t(liveSession ? "interactiveInfo" : prefs.mode === "auto" ? "autoSubtitle" : "subtitle");
     updateEntry();
+    updateNavigate();
     frame.title = t(activeMode);
     $2(".count").textContent = directory.length;
     $2("#quickApps").innerHTML = Object.entries(services).map(([id, c]) => '<button data-action="quick" data-id="' + id + '" title="' + c.name + '" aria-label="' + c.name + '">' + appMark(id) + "<span>" + c.name + "</span></button>").join("");
@@ -3139,9 +3149,10 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     $2("#toOriginal").hidden = true;
     $2("#viewer .provider").textContent = t("ytDirectLabel");
     diagnosis = null;
-    const heading = t(login ? "loginTitle" : "httpsTitle");
+    const storage = browserOnly(u3, selectedMode());
+    const heading = t(login ? "loginTitle" : storage ? "openDirect" : "httpsTitle");
     document.title = heading + " · Vela";
-    $2("#notice").innerHTML = icon("ExternalLink") + "<h2>" + heading + '</h2><strong dir="ltr">' + esc(dest.hostname) + "</strong><p>" + t(login ? "loginInfo" : "httpsInfo") + '</p><div class="buttonLine"><a class="primary inline" rel="noreferrer" href="' + esc(dest.href) + '">' + t("sameTab") + '</a><a class="secondary inline" rel="noopener noreferrer" target="_blank" href="' + esc(dest.href) + '">' + t("newTab") + "</a></div>";
+    $2("#notice").innerHTML = icon("ExternalLink") + "<h2>" + heading + '</h2><strong dir="ltr">' + esc(dest.hostname) + "</strong><p>" + t(login ? "loginInfo" : storage ? "browserInfo" : "httpsInfo") + '</p><div class="buttonLine"><a class="primary inline" rel="noreferrer" href="' + esc(dest.href) + '">' + t("sameTab") + '</a><a class="secondary inline" rel="noopener noreferrer" target="_blank" href="' + esc(dest.href) + '">' + t("newTab") + "</a></div>";
   }
   function openInteractive(u3) {
     const target = gameTarget(u3.href);
@@ -3357,6 +3368,7 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     $2("#home").hidden = true;
     $2("#notice").hidden = false;
     otherAddress.value = u3.href;
+    updateNavigate();
     $2("#host").textContent = u3.hostname;
     $2("#time").textContent = "";
     frame.hidden = true;
@@ -3368,6 +3380,10 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     window.scrollTo(0, 0);
     if (signInLink(u3)) {
       openInBrowser(u3, true);
+      return;
+    }
+    if (browserOnly(u3, selectedMode())) {
+      openInBrowser(u3, false);
       return;
     }
     const yt = youtubeRoute(u3);
@@ -3455,14 +3471,27 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     const automatic = selectedMode() === "auto";
     $2("#entryOptions button").hidden = automatic || !u3 || !canEmbed || liveSession || dedicated(u3) || !gameTarget(u3.href);
     const hint = $2("#entryHint"), live = automatic && u3 && !dedicated(u3) && initialMode(u3, "auto", canEmbed) === "interactive";
-    hint.hidden = !live;
-    hint.textContent = live ? t("interactiveDirect") : "";
+    const browser = browserOnly(u3, selectedMode());
+    hint.hidden = !live && !browser;
+    hint.textContent = browser ? t("browserInfo") : live ? t("interactiveDirect") : "";
+    const go = $2("#start .go");
+    go.classList.toggle("external", browser);
+    go.textContent = t(browser ? "sameTab" : "go");
+    link.hidden = browser;
     if (u3) {
       if (signInLink(u3)) u3.protocol = "https:";
       link.href = u3.href;
       link.querySelector("bdi").textContent = u3.hostname;
     } else link.removeAttribute("href");
   }
+  function updateNavigate() {
+    const browser = browserOnly(typedAddress(otherAddress.value, asUrl), selectedMode());
+    const btn = $2("#navigate button");
+    btn.classList.toggle("external", browser);
+    title(btn, browser ? "sameTab" : "go");
+    btn.innerHTML = browser ? esc(t("sameTab")) + icon("ExternalLink") : icon("Search");
+  }
+  otherAddress.addEventListener("input", updateNavigate);
   address.addEventListener("input", updateEntry);
   panel.addEventListener("click", (e) => {
     const b2 = panel.getBoundingClientRect();
@@ -3523,6 +3552,10 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     }
     const input = f.id === "start" ? address : otherAddress;
     const entered = typedAddress(input.value, asUrl);
+    if (browserOnly(entered, selectedMode()) && f.querySelector("button.external")) {
+      window.location.assign(entered.href);
+      return;
+    }
     const preview = selectedMode() === "auto" && entered && !!(youtubeRoute(entered)?.embed || serviceRoute(entered)?.embed);
     input.blur();
     newURL(input.value, false, preview);
