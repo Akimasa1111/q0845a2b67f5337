@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Vela is a multilingual web proxy for public pages. View a site, read an article, or keep your favorite links close.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'sha256-HI2iNrH1rhGxKUUfvxdDqdB+BbXEt922s78IYk0Tj38='; style-src 'unsafe-inline'; img-src data: https://proxy.cors.dev; connect-src https://proxy.cors.dev https://r.jina.ai https://discord.com/api/v10/invites/; frame-src 'self' about: https://www.youtube-nocookie.com/embed/ https://open.spotify.com/embed/ https://www.instagram.com https://www.tiktok.com/player/v1/ https://discord.com/widget https://embed.reddit.com/r/; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'sha256-oL6vXxx3I7S6OLRshORHQYjziwgpCOnQtMSoNYivyZg='; style-src 'unsafe-inline'; img-src data: https://proxy.cors.dev; connect-src https://proxy.cors.dev https://r.jina.ai https://discord.com/api/v10/invites/; frame-src 'self' about: https://www.youtube-nocookie.com/embed/ https://open.spotify.com/embed/ https://www.instagram.com https://www.tiktok.com/player/v1/ https://discord.com/widget https://embed.reddit.com/r/; object-src 'none'; form-action 'none'">
 <title>Vela · Web Proxy</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2052%2048%22%20width%3D%2248%22%20height%3D%2244%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22pl%22%20x1%3D%228%22%20x2%3D%2240%22%20y1%3D%225%22%20y2%3D%2243%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%23ffcd8b%22%2F%3E%3Cstop%20offset%3D%22.49%22%20stop-color%3D%22%23ff8559%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fb5339%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2224%22%20r%3D%2217%22%20fill%3D%22url(%23pl)%22%2F%3E%3Cpath%20d%3D%22M8%2026C-6%2043%2019%2035%2034%2026%2041%2022%2045%2018%2046%2014%22%20stroke%3D%22%230b0d19%22%20stroke-width%3D%224.5%22%2F%3E%3Cpath%20d%3D%22M10%2023C-11%2045%2022%2034%2039%2022%2052%2013%2052%208%2040%2012%22%20stroke%3D%22%23ff9465%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M13%2028C23%2024%2030%2019%2037%2013L30%2028L26%2024L13%2028Z%22%20fill%3D%22%23fff1e5%22%20opacity%3D%22.95%22%2F%3E%3C%2Fsvg%3E">
 <style>*{box-sizing:border-box}
@@ -232,6 +232,16 @@ input[type=checkbox]:checked{background:#f48a5a}input[type=checkbox]:checked::af
 #quickApps button:hover,.demo:hover{border-color:#ffffff65;background:#414153ad}
 #quickApps svg{width:21px;height:21px;flex:none}
 #quickApps+#shortcuts{margin-top:22px}
+#startDirect{margin:6px 0 -6px;max-width:100%;font-size:.87rem;gap:8px}
+#startDirect span{flex:none}
+#startDirect bdi{color:#d2d3df;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;max-width:40vw}
+#startDirect:not([hidden])+#quickApps{margin-top:12px}
+#siteSearch{display:flex;align-items:center;gap:10px;max-width:560px;width:100%;min-width:0}
+#siteSearch input{flex:1;min-width:0;font-size:16px;line-height:1.5;outline-offset:1px}
+#siteSearch input::placeholder{color:#d2d3df}
+#siteSearch button{color:#ffb58f;font-weight:600;min-height:38px;padding:0 6px}
+#siteSearch .ic{width:17px;height:17px;color:#babed2}
+.ytActions{flex-wrap:wrap;gap:8px 17px}
 #home .center{padding-bottom:max(110px,17vh)}
 .engineLogo svg{width:44px;height:44px}
 #toOriginal{gap:6px;min-width:34px;flex:none;color:#ffba97;font-size:.84rem;padding:0 6px}
@@ -303,7 +313,7 @@ input[type=checkbox]:checked{background:#f48a5a}input[type=checkbox]:checked::af
 </style>
 </head>
 <body>
-<svg aria-hidden="true" focusable="false" class="sprites" xmlns="http://www.w3.org/2000/svg"><symbol id="i-History" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></symbol><symbol id="i-Languages" viewBox="0 0 24 24"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></symbol><symbol id="i-ChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></symbol><symbol id="i-Settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></symbol><symbol id="i-Globe2" viewBox="0 0 24 24"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"></path><path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"></path><path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"></path><circle cx="12" cy="12" r="10"></circle></symbol><symbol id="i-X" viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></symbol><symbol id="i-PanelsTopLeft" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path></symbol><symbol id="i-LayoutGrid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></symbol><symbol id="i-MessageSquareWarning" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path><path d="M12 15h.01"></path><path d="M12 7v4"></path></symbol><symbol id="i-CircleHelp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></symbol><symbol id="i-House" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></symbol><symbol id="i-ChevronLeft" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"></path></symbol><symbol id="i-ChevronRight" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></symbol><symbol id="i-RotateCw" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></symbol><symbol id="i-Search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></symbol><symbol id="i-Bookmark" viewBox="0 0 24 24"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"></path></symbol><symbol id="i-ExternalLink" viewBox="0 0 24 24"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></symbol><symbol id="i-BookOpenText" viewBox="0 0 24 24"><path d="M12 5v16"></path><path d="M16 13h2"></path><path d="M16 9h2"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path><path d="M6 13h2"></path><path d="M6 9h2"></path></symbol><symbol id="i-Copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></symbol><symbol id="i-Plus" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="M12 5v14"></path></symbol><symbol id="i-Minus" viewBox="0 0 24 24"><path d="M5 12h14"></path></symbol><symbol id="i-Pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></symbol><symbol id="i-Star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></symbol><symbol id="i-Check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></symbol><symbol id="i-BookOpen" viewBox="0 0 24 24"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></symbol><symbol id="i-Trash2" viewBox="0 0 24 24"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></symbol><symbol id="i-CircleAlert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></symbol><symbol id="i-Play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></symbol></svg>
+<svg aria-hidden="true" focusable="false" class="sprites" xmlns="http://www.w3.org/2000/svg"><symbol id="i-History" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></symbol><symbol id="i-Languages" viewBox="0 0 24 24"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></symbol><symbol id="i-ChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></symbol><symbol id="i-Settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></symbol><symbol id="i-Globe2" viewBox="0 0 24 24"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"></path><path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"></path><path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"></path><circle cx="12" cy="12" r="10"></circle></symbol><symbol id="i-X" viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></symbol><symbol id="i-PanelsTopLeft" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path></symbol><symbol id="i-ExternalLink" viewBox="0 0 24 24"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></symbol><symbol id="i-LayoutGrid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></symbol><symbol id="i-MessageSquareWarning" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path><path d="M12 15h.01"></path><path d="M12 7v4"></path></symbol><symbol id="i-CircleHelp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></symbol><symbol id="i-House" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></symbol><symbol id="i-ChevronLeft" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"></path></symbol><symbol id="i-ChevronRight" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></symbol><symbol id="i-RotateCw" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></symbol><symbol id="i-Search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></symbol><symbol id="i-Bookmark" viewBox="0 0 24 24"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"></path></symbol><symbol id="i-BookOpenText" viewBox="0 0 24 24"><path d="M12 5v16"></path><path d="M16 13h2"></path><path d="M16 9h2"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path><path d="M6 13h2"></path><path d="M6 9h2"></path></symbol><symbol id="i-Copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></symbol><symbol id="i-Plus" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="M12 5v14"></path></symbol><symbol id="i-Minus" viewBox="0 0 24 24"><path d="M5 12h14"></path></symbol><symbol id="i-Pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></symbol><symbol id="i-Star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></symbol><symbol id="i-Check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></symbol><symbol id="i-BookOpen" viewBox="0 0 24 24"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></symbol><symbol id="i-Trash2" viewBox="0 0 24 24"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></symbol><symbol id="i-CircleAlert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></symbol><symbol id="i-Play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></symbol></svg>
 <div id="home">
   <div class="sky" aria-hidden="true"></div>
   <header class="top">
@@ -327,6 +337,7 @@ input[type=checkbox]:checked{background:#f48a5a}input[type=checkbox]:checked::af
     </form>
     <div class="mobileRow"><button class="engine" data-action="mode"><i data-icon="PanelsTopLeft"></i><span class="modeName"></span><i class="down" data-icon="ChevronDown"></i></button></div>
     <p id="invalid" class="fieldError" role="alert" hidden></p>
+    <a id="startDirect" class="inline directLink" rel="noreferrer" hidden><i data-icon="ExternalLink"></i><span data-t="openDirect"></span><bdi></bdi></a>
     <nav id="quickApps" aria-label="Google, YouTube, Spotify, Instagram, TikTok, Discord, Reddit"></nav>
     <div id="shortcuts"></div>
   </main>
@@ -439,6 +450,7 @@ input[type=checkbox]:checked{background:#f48a5a}input[type=checkbox]:checked::af
   // client/languages.js
   var languages = { en: "English", ja: "日本語", es: "Español", ko: "한국어", zh: "简体中文", fr: "Français", de: "Deutsch", pt: "Português" };
   var rows = `
+mediaError|Playback failed. Try another video or open the official site.|再生できませんでした。別の動画を試すか、公式サイトで開いてください。|No se pudo reproducir. Prueba otro vídeo o abre el sitio oficial.|재생할 수 없습니다. 다른 동영상을 시도하거나 공식 사이트에서 여세요.|播放失败。请尝试其他视频或打开官方网站。|Lecture impossible. Essayez une autre vidéo ou ouvrez le site officiel.|Wiedergabe fehlgeschlagen. Versuche ein anderes Video oder öffne die offizielle Website.|Falha na reprodução. Tente outro vídeo ou abra o site oficial.
 report|Report a problem|不具合を報告|Informar de un problema|문제 신고|报告问题|Signaler un problème|Problem melden|Relatar um problema
 reportShort|Report|不具合を報告|Informar|문제 신고|反馈|Signaler|Melden|Relatar
 bugType|What went wrong?|どのような問題ですか？|¿Qué ocurrió?|어떤 문제가 있나요?|遇到了什么问题？|Quel est le problème ?|Was ist passiert?|O que aconteceu?
@@ -1983,6 +1995,20 @@ Please report this to https://github.com/markedjs/marked.`, e) {
       signal.removeEventListener("abort", stop2);
     });
   }
+  function siteSearch(tree, source, base) {
+    for (const form of Array.from(tree.querySelectorAll("form")).slice(0, 25)) {
+      if (!/^get$/i.test(form.getAttribute("method") || "get")) continue;
+      const action2 = asUrl(form.getAttribute("action") || source.href, base);
+      if (!action2 || action2.origin !== source.origin || action2.protocol !== "https:") continue;
+      if (!/^\/(?:(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:search(?:\.php)?|find|w\/index\.php|wiki\/special:search)\/?)?$/i.test(action2.pathname)) continue;
+      const fields = Array.from(form.querySelectorAll("input")).filter((field2) => !/^(hidden|submit|button|image)$/i.test(field2.getAttribute("type") || "text"));
+      if (fields.length !== 1 || form.querySelector("textarea,select")) continue;
+      const field = fields[0], name = field.getAttribute("name") || "";
+      if (!/^(search|text)$/i.test(field.getAttribute("type") || "text") || field.hasAttribute("disabled")) continue;
+      if (!/^(q|s|search|query|search_query|keyword)$/i.test(name)) continue;
+      return { action: action2.origin + action2.pathname, name };
+    }
+  }
   async function compose(text, type, source, opt, signal) {
     const reader = opt.mode === "reader";
     let title2 = "", base = source, html = text;
@@ -2088,7 +2114,8 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     const framePolicy = "default-src 'none';base-uri 'none';form-action 'none';style-src 'unsafe-inline';img-src https://proxy.cors.dev;script-src 'none';connect-src 'none'";
     const prefix = '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="' + framePolicy + '"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><style>';
     const css = reader ? baseCSS + readerCSS : (styles.trim() ? styles : baseCSS) + "\nhtml,body{overflow:auto!important;min-width:0!important;max-width:100%!important}img{max-width:100%;height:auto}a[data-pos]{cursor:pointer}*{animation:none!important;transition:none!important}";
-    return { title: title2, links, imageOnly: !readable, content: prefix + css + "</style></head><body>" + output.innerHTML + "</body></html>" };
+    const search = reader ? void 0 : siteSearch(tree, source, base);
+    return { title: title2, links, search, imageOnly: !readable, content: prefix + css + "</style></head><body>" + output.innerHTML + "</body></html>" };
   }
   var simpleCSS = baseCSS + readerCSS + "body{max-width:51rem;font-family:system-ui,sans-serif}a[data-pos]{cursor:pointer}a+a{margin-inline-start:.5em}nav a,footer a{display:inline-block;margin:2px 6px}table{font-size:1em}";
   var PageCache = class {
@@ -2140,13 +2167,18 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     youtube: { name: "YouTube", home: "https://www.youtube.com/" },
     spotify: { name: "Spotify", home: "https://open.spotify.com/", sample: "https://open.spotify.com/playlist/37i9dQZEVXbKXQ4mDTEBXq", sampleName: "Top 50 · Japan" },
     instagram: { name: "Instagram", home: "https://www.instagram.com/", sample: "https://www.instagram.com/p/DeJ28eTxo4s/", sampleName: "NASA Webb" },
-    tiktok: { name: "TikTok", home: "https://www.tiktok.com/", sample: "https://www.tiktok.com/@scout2015/video/6718335390845095173", sampleName: "@scout2015" },
+    tiktok: { name: "TikTok", home: "https://www.tiktok.com/", sample: "https://www.tiktok.com/@scout2015/video/7689236246006385950", sampleName: "@scout2015" },
     discord: { name: "Discord", home: "https://discord.com/app", sample: "https://discord.com/invite/discord-developers", sampleName: "Discord Developers" },
     reddit: { name: "Reddit", home: "https://www.reddit.com/", sample: "https://www.reddit.com/r/reddit/comments/135shj5/making_it_easier_to_share_your_favorite_reddit/", sampleName: "r/reddit" }
   };
   var appMark = (k2) => '<svg aria-hidden="true" viewBox="0 0 32 32">' + icons[k2] + "</svg>";
   function addressText(raw) {
-    const s = raw.trim().replace(/^<([^<>]+)>$/, "$1").replace(/^〈([^〈〉]+)〉$/, "$1").replace(/^(https?)[：:]?[／/]{2}/i, "$1://").replace(/^https?:\/\/[ 　]+/i, (m2) => m2.trim());
+    let s = raw.trim().replace(/[\u200b\uFEFF]/g, "").replace(/^<([^<>]+)>$/, "$1").replace(/^〈([^〈〉]+)〉$/, "$1").replace(/^(https?)[：:]?[／/]{2}/i, "$1://").replace(/^https?:\/\/[ 　]+/i, (m2) => m2.trim());
+    const links = s.match(/https?:\/\/[^\s<>"「」]+/gi);
+    if (links?.length === 1 && s !== links[0] && (!/^[\w+.-]+:/.test(s) && /[\s「]/.test(s) || s.startsWith(links[0]) && /[\r\n]/.test(s))) {
+      s = links[0].replace(/[。！、」]+$/, "");
+    }
+    if (/^https?:\/\//i.test(s)) s = s.replace(/[。、]+$/, "");
     const alias = { yt: "youtube", "グーグル": "google", "ユーチューブ": "youtube", "インスタ": "instagram", insta: "instagram", "スポティファイ": "spotify", "ティックトック": "tiktok", "ディスコード": "discord", "レディット": "reddit" };
     const key = s.toLowerCase();
     if (Object.hasOwn(services, key)) return services[key].home;
@@ -2184,7 +2216,7 @@ Please report this to https://github.com/markedjs/marked.`, e) {
       if (m2) return framed(cfg.home + m2[1] + "/" + m2[2], cfg.home + "embed/" + m2[1] + "/" + m2[2], m2[1]);
       if (parts[0] === "search" && parts[1]) {
         try {
-          return { ...home, query: decodeURIComponent(parts[1]).slice(0, 200) };
+          return { key, query: decodeURIComponent(parts[1]).slice(0, 200), url: cfg.home + "search/" + parts[1] };
         } catch {
         }
       }
@@ -2202,6 +2234,10 @@ Please report this to https://github.com/markedjs/marked.`, e) {
       }
     }
     if (key === "tiktok") {
+      if (path === "/search" && u3.searchParams.get("q")) {
+        const query = u3.searchParams.get("q").slice(0, 200);
+        return { key, query, url: cfg.home + "search?q=" + encodeURIComponent(query) };
+      }
       m2 = path.match(/^\/(?:@[\w.]{1,32}\/(?:video|photo)|v|video|player\/v1|embed(?:\/v2)?)\/(\d{15,21})(?:\.html)?$/);
       if (m2) return framed(cfg.home + path.slice(1), cfg.home + "player/v1/" + m2[1] + "?autoplay=0&controls=1&description=1&music_info=1", "video");
       if (/^(vt|vm)\./.test(u3.hostname) && parts.length === 1 && code.test(parts[0]) || parts[0] === "t" && parts.length === 2 && code.test(parts[1])) return shared();
@@ -2217,6 +2253,11 @@ Please report this to https://github.com/markedjs/marked.`, e) {
       }
     }
     if (key === "reddit") {
+      if (path === "/search" && u3.searchParams.get("q")) {
+        const query = u3.searchParams.get("q").slice(0, 200);
+        return { key, query, url: cfg.home + "search/?q=" + encodeURIComponent(query) };
+      }
+      if (/^\/(?:comments\/[a-z0-9]+|user\/[\w-]{2,32})$/i.test(path)) return { key, url: cfg.home + path.slice(1) + "/", external: true };
       m2 = path.match(/^\/r\/([a-zA-Z0-9_]{2,32})\/comments\/([a-zA-Z0-9]{3,12})(?:\/([^/]{1,600})(?:\/([a-zA-Z0-9]{3,12}))?)?$/i);
       if (m2) {
         const slug = m2[3] && /^[\w%-]+$/.test(m2[3]) ? m2[3] : "_";
@@ -2239,7 +2280,7 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     const u3 = parse(s);
     if (u3) {
       const route = serviceRoute(u3);
-      if (route?.key === key && (previewable(route) || route.external || route.short)) return route;
+      if (route?.key === key && (previewable(route) || route.external || route.short || route.query)) return route.query ? { ...route, external: true } : route;
       return;
     }
     if (/[:/\\@]|\S+\.\S+|\S+[?&]\w+=/.test(s)) return;
@@ -2250,10 +2291,6 @@ Please report this to https://github.com/markedjs/marked.`, e) {
   function typedAddress(raw, parse) {
     let s = addressText(raw);
     if (!s || s.length > 4096) return;
-    const links = s.match(/https?:\/\/[^\s<>"「」]+/gi);
-    if (links?.length === 1 && s !== links[0] && !/^https?:/i.test(s) && !/^[\w+.-]+:/.test(s) && /[\s「]/.test(s)) {
-      s = links[0].replace(/[。！、」]+$/, "");
-    }
     const parsed = parse(s);
     if (parsed) return parsed;
     if (s.length <= 240 && !/[\\/:@?&=#.<>\u0000-\u001f]/.test(s) && !/^(?:localhost|local|internal|password|token|secret|bearer|api[_-]?key)\b/i.test(s) && new RegExp("\\p{L}", "u").test(s)) {
@@ -2276,12 +2313,12 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     panel2.style.setProperty("--tone", serviceStyles[key]);
     panel2.hidden = false;
     panel2.replaceChildren(div);
-    div.innerHTML = '<header class="appName">' + appMark(key) + "<h2>" + cfg.name + '</h2></header><p class="appGuide">' + t2(key + "Guide") + '</p><div class="appMedia" hidden></div><div class="appMsg" role="status" hidden></div><form class="appForm" novalidate><input type="text" autocomplete="off" spellcheck="false" autocapitalize="none" maxlength="4096" dir="auto" enterkeyhint="go" required><button class="primary"></button></form><div class="appError" role="alert" hidden></div><div class="appOptions"><button class="secondary demo">' + icon2("Play") + '<span></span></button><a class="inline directLink" target="_blank" rel="noopener noreferrer">' + cfg.name + icon2("ExternalLink") + '</a></div><p class="appPrivacy">' + icon2("Globe2") + "<span>" + t2("appDirect") + "</span></p>";
+    div.innerHTML = '<header class="appName">' + appMark(key) + "<h2>" + cfg.name + '</h2></header><p class="appGuide">' + t2(key + "Guide") + '</p><div class="appMedia" hidden></div><div class="appMsg" role="status" hidden></div><form class="appForm" novalidate><input type="text" autocomplete="off" spellcheck="false" autocapitalize="none" maxlength="4096" dir="auto" enterkeyhint="go" required><button class="primary"></button></form><div class="appError" role="alert" hidden></div><div class="appOptions"><button class="secondary demo">' + icon2("Play") + '<span></span></button><a class="inline directLink" target="_blank" rel="noopener noreferrer">' + cfg.name + icon2("ExternalLink") + '</a><a class="inline directLink appSame" rel="noreferrer">' + t2("sameTab") + '</a></div><p class="appPrivacy">' + icon2("Globe2") + "<span>" + t2("appDirect") + "</span></p>";
     const find = (s) => div.querySelector(s);
     const input = find("input"), form = find(".appForm"), send = find(".appForm button"), media = find(".appMedia"), msg = find(".appMsg"), warn = find(".appError"), direct = find(".directLink"), demo = find(".demo");
     input.placeholder = t2(key + "Input");
     input.setAttribute("aria-label", input.placeholder);
-    input.value = route.query || (chosen || route.short ? route.url : "");
+    input.value = route.query || (chosen || route.short || route.external ? route.url : "");
     direct.href = route.url;
     direct.title = t2("openDirect");
     demo.querySelector("span").textContent = t2("sample") + " · " + cfg.sampleName;
@@ -2309,6 +2346,7 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     function state() {
       warn.hidden = true;
       const job = appEntry(input.value, key, parse);
+      direct.href = find(".appSame").href = job?.url || route.url;
       send.textContent = t2(job?.external ? "appSearch" : job?.short ? "appLink" : key === "spotify" || key === "tiktok" ? "ytShow" : "appPreview");
     }
     function issue(k2 = "network") {
@@ -2388,7 +2426,7 @@ Please report this to https://github.com/markedjs/marked.`, e) {
           if (frame2 !== el || e.source !== el.contentWindow || e.origin !== "https://www.tiktok.com") return;
           if (e.data?.type === "onPlayerError" || e.data?.type === "onError") {
             failed = true;
-            issue("appLimited");
+            issue("mediaError");
           }
           if (e.data?.type === "onPlayerReady" || e.data?.type === "onStateChange" && e.data.value === 1) {
             clearTimeout(timer);
@@ -2789,7 +2827,7 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     $2("#viewBody").scrollTop = 0;
     const mark = '<svg width="50" height="36" aria-hidden="true" viewBox="0 0 50 36"><rect x="1" y="1" width="48" height="34" fill="#ff0033" rx="9"/><path fill="white" d="M21 11L34 18 21 25Z"/></svg>';
     const form = '<form id="ytForm" novalidate>' + icon("Search") + '<input id="ytQuery" type="text" dir="auto" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="2048" enterkeyhint="search" aria-label="' + t("ytPrompt") + '" placeholder="' + t("ytPrompt") + '" value="' + esc(route.query) + '"><button class="primary" id="ytSubmit">' + t("ytSearch") + '</button></form><div id="ytHint" hidden role="alert"></div>';
-    const btn = '<a class="secondary inline" href="' + esc(route.url) + '" target="_blank" rel="noopener noreferrer">' + t(video ? "ytOut" : route.query ? "ytResults" : "ytVisit") + "</a>";
+    const btn = '<a class="secondary inline" href="' + esc(route.url) + '" target="_blank" rel="noopener noreferrer">' + t(video ? "ytOut" : route.query ? "ytResults" : "ytVisit") + '</a><a class="inline directLink" rel="noreferrer" href="' + esc(route.url) + '">' + t("sameTab") + "</a>";
     ytPanel.className = video ? "ytDetail" : "ytStart";
     ytPanel.innerHTML = '<div class="ytWrap"><div class="ytHeading">' + mark + "<h2>YouTube</h2></div>" + (video ? '<div id="ytMedia"><div class="ytPre"><h3>' + esc(name) + '</h3><span dir="ltr">' + esc(route.id || route.playlist) + "</span>" + action("playYT", "ytShow", "primary") + '</div></div><p id="ytStatus" role="status" hidden></p><div class="ytActions">' + btn + "</div>" + form : '<p class="ytLead">' + t("ytGuide") + "</p>" + form + '<div class="ytActions">' + btn + "</div>") + '<div class="ytNote">' + icon("Globe2") + "<span>" + t("ytDirect") + "</span></div></div>";
     ytPanel.hidden = false;
@@ -2816,7 +2854,12 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     link.href = job.url;
     link.className = "secondary inline";
     link.textContent = t(job.type === "search" ? "ytResults" : "ytVisit");
-    $2(".ytActions").replaceChildren(link);
+    const same = document.createElement("a");
+    same.rel = "noreferrer";
+    same.href = job.url;
+    same.className = "inline directLink";
+    same.textContent = t("sameTab");
+    $2(".ytActions").replaceChildren(link, same);
     link.click();
   }
   function stop() {
@@ -2856,7 +2899,7 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     let u3 = typedAddress(s, asUrl);
     if (!u3) return locError();
     const app = serviceRoute(u3);
-    if (app && !app.query) u3 = asUrl(app.url);
+    if (app) u3 = asUrl(app.url);
     if (!u3) return locError();
     if (!replace) {
       if (!current) {
@@ -2941,6 +2984,10 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     if (!key && current && /^(?:www\.)?yahoo\.co\.jp$/.test(current.hostname) && current.pathname === "/") {
       note.hidden = false;
       note.innerHTML = '<button type="button" class="inline directLink" data-action="yahooSearch">' + icon("Search") + t("searchPrompt").replace("%s", "Yahoo! JAPAN") + "</button>" + ctrl("hideNote", 0, "X", "close");
+    } else if (!key && lastPage?.search) {
+      const prompt = esc(t("searchPrompt").replace("%s", current.hostname.replace(/^www\./, "")));
+      note.hidden = false;
+      note.innerHTML = '<form id="siteSearch" role="search">' + icon("Search") + '<input type="text" dir="auto" maxlength="220" autocomplete="off" spellcheck="false" enterkeyhint="search" required aria-label="' + prompt + '" placeholder="' + prompt + '"><button>' + t("ytSearch") + "</button></form>" + ctrl("hideNote", 0, "X", "close");
     }
     if (key) note.innerHTML = "<span>" + t(key) + "</span>" + openDirect(current) + ctrl("hideNote", 0, "X", "close");
   }
@@ -3123,9 +3170,26 @@ Please report this to https://github.com/markedjs/marked.`, e) {
       target.select();
     }
   }
+  document.addEventListener("paste", (e) => {
+    const box = e.target;
+    if (!box.matches?.("#location,#url2,#ytQuery,.appForm input") || box.value && box.selectionEnd - box.selectionStart !== box.value.length) return;
+    const text = e.clipboardData?.getData("text/plain") || "";
+    if (!/[\r\n]/.test(text) || text.length > 8192 || (text.match(/https?:\/\//ig) || []).length !== 1) return;
+    const value = addressText(text);
+    if (!/^https?:\/\//i.test(value) || !asUrl(value) || value.length > box.maxLength) return;
+    e.preventDefault();
+    box.value = value;
+    box.dispatchEvent(new Event("input", { bubbles: true }));
+  });
   address.addEventListener("input", () => {
     $2(".clear").hidden = !address.value;
     $2("#invalid").hidden = true;
+    const link = $2("#startDirect"), u3 = typedAddress(address.value, asUrl);
+    link.hidden = !u3;
+    if (u3) {
+      link.href = u3.href;
+      link.querySelector("bdi").textContent = u3.hostname;
+    } else link.removeAttribute("href");
   });
   panel.addEventListener("click", (e) => {
     const b2 = panel.getBoundingClientRect();
@@ -3149,6 +3213,17 @@ Please report this to https://github.com/markedjs/marked.`, e) {
   document.addEventListener("submit", (e) => {
     e.preventDefault();
     const f = e.target;
+    if (f.id === "siteSearch") {
+      const query = f.querySelector("input").value.trim(), search = lastPage?.search;
+      if (query && search && current) {
+        const u3 = asUrl(search.action);
+        if (u3 && u3.origin === current.origin) {
+          u3.searchParams.set(search.name, query.slice(0, 220));
+          newURL(u3.href);
+        }
+      }
+      return;
+    }
     if (f.id === "googleForm") {
       submitSearch();
       return;
