@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Vela is a multilingual web proxy for public pages. View a site, read an article, or keep your favorite links close.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'sha256-oL6vXxx3I7S6OLRshORHQYjziwgpCOnQtMSoNYivyZg='; style-src 'unsafe-inline'; img-src data: https://proxy.cors.dev; connect-src https://proxy.cors.dev https://r.jina.ai https://discord.com/api/v10/invites/; frame-src 'self' about: https://www.youtube-nocookie.com/embed/ https://open.spotify.com/embed/ https://www.instagram.com https://www.tiktok.com/player/v1/ https://discord.com/widget https://embed.reddit.com/r/; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'sha256-cx1L/tEiOfqHxDv9yC2JrW4m5JqbscnbjEPkhrhiVpI='; style-src 'unsafe-inline'; img-src data: https://proxy.cors.dev; connect-src https://proxy.cors.dev https://r.jina.ai https://discord.com/api/v10/invites/; frame-src 'self' about: https://www.youtube-nocookie.com/embed/ https://open.spotify.com/embed/ https://www.instagram.com https://www.tiktok.com/player/v1/ https://discord.com/widget https://embed.reddit.com/r/; object-src 'none'; form-action 'none'">
 <title>Vela · Web Proxy</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2052%2048%22%20width%3D%2248%22%20height%3D%2244%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22pl%22%20x1%3D%228%22%20x2%3D%2240%22%20y1%3D%225%22%20y2%3D%2243%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%23ffcd8b%22%2F%3E%3Cstop%20offset%3D%22.49%22%20stop-color%3D%22%23ff8559%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fb5339%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2224%22%20r%3D%2217%22%20fill%3D%22url(%23pl)%22%2F%3E%3Cpath%20d%3D%22M8%2026C-6%2043%2019%2035%2034%2026%2041%2022%2045%2018%2046%2014%22%20stroke%3D%22%230b0d19%22%20stroke-width%3D%224.5%22%2F%3E%3Cpath%20d%3D%22M10%2023C-11%2045%2022%2034%2039%2022%2052%2013%2052%208%2040%2012%22%20stroke%3D%22%23ff9465%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M13%2028C23%2024%2030%2019%2037%2013L30%2028L26%2024L13%2028Z%22%20fill%3D%22%23fff1e5%22%20opacity%3D%22.95%22%2F%3E%3C%2Fsvg%3E">
 <style>*{box-sizing:border-box}
@@ -232,10 +232,10 @@ input[type=checkbox]:checked{background:#f48a5a}input[type=checkbox]:checked::af
 #quickApps button:hover,.demo:hover{border-color:#ffffff65;background:#414153ad}
 #quickApps svg{width:21px;height:21px;flex:none}
 #quickApps+#shortcuts{margin-top:22px}
-#startDirect{margin:6px 0 -6px;max-width:100%;font-size:.87rem;gap:8px}
+#startDirect{margin:0;max-width:100%;font-size:.87rem;gap:8px}
 #startDirect span{flex:none}
 #startDirect bdi{color:#d2d3df;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;max-width:40vw}
-#startDirect:not([hidden])+#quickApps{margin-top:12px}
+#entryOptions:not([hidden])+#quickApps{margin-top:12px}
 #siteSearch{display:flex;align-items:center;gap:10px;max-width:560px;width:100%;min-width:0}
 #siteSearch input{flex:1;min-width:0;font-size:16px;line-height:1.5;outline-offset:1px}
 #siteSearch input::placeholder{color:#d2d3df}
@@ -310,10 +310,43 @@ input[type=checkbox]:checked{background:#f48a5a}input[type=checkbox]:checked::af
 @media(max-width:390px){#quickApps{gap:4px}#quickApps button{border-radius:11px}#quickApps svg{width:21px;height:21px}.viewerFoot #toOriginal{min-width:28px;padding:0}}
 @media(max-height:760px) and (min-width:721px){#home .center{padding-bottom:11vh}#quickApps{margin-top:16px}#quickApps+#shortcuts{margin-top:17px}}
 @media(max-height:580px){#home .center{padding-bottom:22px}#quickApps{margin-top:10px}#quickApps+#shortcuts{margin-top:12px}}
+
+/* Interactive is always labeled as a direct connection, including on small screens. */
+#entryOptions,#liveTools,#liveTools>span{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+#entryOptions{max-width:100%;column-gap:20px;row-gap:1px;margin:9px 0 -4px}
+.liveAction{border-radius:13px;padding:0 13px;background:#151729cc;color:#ffb28c;border:1px solid #ffb28c59;font-size:.915rem;line-height:1.25;font-weight:580;gap:7px}
+.liveAction .ic{height:15px;width:15px;fill:currentColor}
+.liveAction small{color:#d6d6e1;font-weight:450;font-size:.78rem;border-left:1px solid #ffffff38;padding-left:8px}
+.liveAction:hover{background:#343343}
+#liveTools{background:#1b1f32;color:#e1e2ec;border-bottom:1px solid var(--stroke);padding:2px 15px;font-size:.87rem;gap:2px 16px;flex-wrap:nowrap}
+#liveTools>span{justify-content:flex-start;flex-wrap:nowrap;gap:10px;line-height:1.35}
+#liveTools b{color:#9ae5da;font-weight:650;white-space:nowrap}
+#liveTools a{flex:none;font-size:.87rem;gap:5px;font-weight:550}
+#liveBox{flex:1;min-height:0;background:#171926}
+#liveBox iframe{display:block;width:100%;height:100%;border:0;background:#171926}
+#notice strong{overflow-wrap:anywhere;max-width:100%;color:#ffb48d;font-size:1.05rem}
+#notice .buttonLine{flex-wrap:wrap}
+#viewer .viewerTools .engine{white-space:nowrap}
+#viewer .viewerTools .engine .modeName{overflow:hidden;text-overflow:ellipsis;max-width:120px}
+@media(max-width:600px){
+ #liveTools{font-size:.76rem;line-height:1.25;padding:5px 10px;gap:10px}
+ #liveTools>span{display:block}
+ #liveTools b{margin-inline-end:6px}
+ #liveTools a{font-size:.81rem;max-width:36%;text-align:center;min-height:36px}
+ #entryOptions{column-gap:12px;margin-top:2px}
+ #entryOptions #startDirect{font-size:.82rem}
+ #startDirect bdi{max-width:36vw}
+ #viewer .viewerTools .engine .modeName{max-width:94px}
+}
+@media(max-width:390px){
+ #viewer .viewerTools .engine .modeName{max-width:72px}
+ #viewer .viewerTools .engine{gap:3px;font-size:.79rem}
+ #viewer .viewerTools button:not(.engine){width:34px}
+}
 </style>
 </head>
 <body>
-<svg aria-hidden="true" focusable="false" class="sprites" xmlns="http://www.w3.org/2000/svg"><symbol id="i-History" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></symbol><symbol id="i-Languages" viewBox="0 0 24 24"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></symbol><symbol id="i-ChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></symbol><symbol id="i-Settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></symbol><symbol id="i-Globe2" viewBox="0 0 24 24"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"></path><path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"></path><path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"></path><circle cx="12" cy="12" r="10"></circle></symbol><symbol id="i-X" viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></symbol><symbol id="i-PanelsTopLeft" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path></symbol><symbol id="i-ExternalLink" viewBox="0 0 24 24"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></symbol><symbol id="i-LayoutGrid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></symbol><symbol id="i-MessageSquareWarning" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path><path d="M12 15h.01"></path><path d="M12 7v4"></path></symbol><symbol id="i-CircleHelp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></symbol><symbol id="i-House" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></symbol><symbol id="i-ChevronLeft" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"></path></symbol><symbol id="i-ChevronRight" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></symbol><symbol id="i-RotateCw" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></symbol><symbol id="i-Search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></symbol><symbol id="i-Bookmark" viewBox="0 0 24 24"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"></path></symbol><symbol id="i-BookOpenText" viewBox="0 0 24 24"><path d="M12 5v16"></path><path d="M16 13h2"></path><path d="M16 9h2"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path><path d="M6 13h2"></path><path d="M6 9h2"></path></symbol><symbol id="i-Copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></symbol><symbol id="i-Plus" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="M12 5v14"></path></symbol><symbol id="i-Minus" viewBox="0 0 24 24"><path d="M5 12h14"></path></symbol><symbol id="i-Pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></symbol><symbol id="i-Star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></symbol><symbol id="i-Check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></symbol><symbol id="i-BookOpen" viewBox="0 0 24 24"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></symbol><symbol id="i-Trash2" viewBox="0 0 24 24"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></symbol><symbol id="i-CircleAlert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></symbol><symbol id="i-Play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></symbol></svg>
+<svg aria-hidden="true" focusable="false" class="sprites" xmlns="http://www.w3.org/2000/svg"><symbol id="i-History" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></symbol><symbol id="i-Languages" viewBox="0 0 24 24"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></symbol><symbol id="i-ChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></symbol><symbol id="i-Settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></symbol><symbol id="i-Globe2" viewBox="0 0 24 24"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"></path><path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"></path><path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"></path><circle cx="12" cy="12" r="10"></circle></symbol><symbol id="i-X" viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></symbol><symbol id="i-PanelsTopLeft" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path></symbol><symbol id="i-Play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></symbol><symbol id="i-ExternalLink" viewBox="0 0 24 24"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></symbol><symbol id="i-LayoutGrid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></symbol><symbol id="i-MessageSquareWarning" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path><path d="M12 15h.01"></path><path d="M12 7v4"></path></symbol><symbol id="i-CircleHelp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></symbol><symbol id="i-House" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></symbol><symbol id="i-ChevronLeft" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"></path></symbol><symbol id="i-ChevronRight" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></symbol><symbol id="i-RotateCw" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></symbol><symbol id="i-Search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></symbol><symbol id="i-Bookmark" viewBox="0 0 24 24"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"></path></symbol><symbol id="i-BookOpenText" viewBox="0 0 24 24"><path d="M12 5v16"></path><path d="M16 13h2"></path><path d="M16 9h2"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path><path d="M6 13h2"></path><path d="M6 9h2"></path></symbol><symbol id="i-Copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></symbol><symbol id="i-Plus" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="M12 5v14"></path></symbol><symbol id="i-Minus" viewBox="0 0 24 24"><path d="M5 12h14"></path></symbol><symbol id="i-Pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></symbol><symbol id="i-Star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></symbol><symbol id="i-Check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></symbol><symbol id="i-BookOpen" viewBox="0 0 24 24"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></symbol><symbol id="i-Trash2" viewBox="0 0 24 24"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></symbol><symbol id="i-CircleAlert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></symbol></svg>
 <div id="home">
   <div class="sky" aria-hidden="true"></div>
   <header class="top">
@@ -337,7 +370,10 @@ input[type=checkbox]:checked{background:#f48a5a}input[type=checkbox]:checked::af
     </form>
     <div class="mobileRow"><button class="engine" data-action="mode"><i data-icon="PanelsTopLeft"></i><span class="modeName"></span><i class="down" data-icon="ChevronDown"></i></button></div>
     <p id="invalid" class="fieldError" role="alert" hidden></p>
-    <a id="startDirect" class="inline directLink" rel="noreferrer" hidden><i data-icon="ExternalLink"></i><span data-t="openDirect"></span><bdi></bdi></a>
+    <div id="entryOptions" hidden>
+      <button type="button" class="liveAction" data-action="startLive"><i data-icon="Play"></i><span data-t="interactive"></span><small data-t="ytDirectLabel"></small></button>
+      <a id="startDirect" class="inline directLink" rel="noreferrer"><i data-icon="ExternalLink"></i><span data-t="openDirect"></span><bdi></bdi></a>
+    </div>
     <nav id="quickApps" aria-label="Google, YouTube, Spotify, Instagram, TikTok, Discord, Reddit"></nav>
     <div id="shortcuts"></div>
   </main>
@@ -363,7 +399,12 @@ input[type=checkbox]:checked{background:#f48a5a}input[type=checkbox]:checked::af
   </div>
   <div class="line" hidden></div>
   <aside id="viewNote" hidden></aside>
+  <div id="liveTools" hidden>
+    <span><b data-t="ytDirectLabel"></b><span data-t="liveWarning"></span></span>
+    <a class="inline directLink" rel="noreferrer"><span data-t="sameTab"></span><i data-icon="ExternalLink"></i></a>
+  </div>
   <div id="viewBody">
+    <div id="liveBox" hidden></div>
     <section id="youtube" hidden></section>
     <section id="apps" hidden></section>
     <div id="notice" role="status"></div>
@@ -450,6 +491,15 @@ input[type=checkbox]:checked{background:#f48a5a}input[type=checkbox]:checked::af
   // client/languages.js
   var languages = { en: "English", ja: "日本語", es: "Español", ko: "한국어", zh: "简体中文", fr: "Français", de: "Deutsch", pt: "Português" };
   var rows = `
+interactive|Interactive|インタラクティブ|Interactivo|인터랙티브|交互模式|Interactif|Interaktiv|Interativo
+interactiveDirect|Interactive · Direct|インタラクティブ・直接接続|Interactivo · Directo|인터랙티브 · 직접 연결|交互模式 · 直连|Interactif · Direct|Interaktiv · Direkt|Interativo · Direto
+interactiveInfo|Run JavaScript on public HTTPS sites that allow embedding. Connects directly without a proxy.|埋め込みを許可した公開HTTPSサイトでJavaScriptを実行します。プロキシを通さず直接接続します。|Ejecuta JavaScript en sitios HTTPS públicos que admiten inserción. Conexión directa sin proxy.|삽입을 허용한 공개 HTTPS 사이트에서 JavaScript를 실행합니다. 프록시 없이 직접 연결합니다.|在允许嵌入的公开 HTTPS 网站中运行 JavaScript，直接连接，不经过代理。|Exécute JavaScript sur les sites HTTPS publics qui autorisent l’intégration. Connexion directe sans proxy.|Führt JavaScript auf öffentlichen HTTPS-Seiten aus, die das Einbetten erlauben. Direkte Verbindung ohne Proxy.|Executa JavaScript em sites HTTPS públicos que permitem incorporação. Conexão direta sem proxy.
+liveWarning|For sign-in or a blank screen, open the site in this tab.|ログイン時や白い画面の場合は、このタブで開いてください。|Para iniciar sesión o si la pantalla está en blanco, abre el sitio en esta pestaña.|로그인이 필요하거나 화면이 비어 있으면 이 탭에서 여세요.|若要登录或遇到白屏，请在此标签页打开。|Pour vous connecter ou en cas d’écran vide, ouvrez le site dans cet onglet.|Zum Anmelden oder bei leerer Seite in diesem Tab öffnen.|Para entrar ou se a tela ficar em branco, abra o site nesta aba.
+loginTitle|Sign in on the original site|元サイトでログイン|Inicia sesión en el sitio original|원래 사이트에서 로그인|在原网站登录|Connexion sur le site d’origine|Auf der Originalseite anmelden|Entre no site original
+loginInfo|Check the address in your browser before signing in. Never enter a password in Vela.|移動後にブラウザのアドレスを確認してからログインしてください。Velaにはパスワードを入力しないでください。|Comprueba la dirección del navegador antes de iniciar sesión. Nunca escribas tu contraseña en Vela.|로그인 전에 브라우저 주소를 확인하세요. Vela에 비밀번호를 입력하지 마세요.|登录前请核对浏览器地址。不要在 Vela 中输入密码。|Vérifiez l’adresse dans le navigateur avant de vous connecter. Ne saisissez jamais de mot de passe dans Vela.|Prüfe vor der Anmeldung die Adresse im Browser. Gib in Vela kein Passwort ein.|Confira o endereço no navegador antes de entrar. Nunca digite senhas no Vela.
+httpsTitle|HTTPS required|HTTPSが必要です|Se requiere HTTPS|HTTPS 필요|需要 HTTPS|HTTPS requis|HTTPS erforderlich|HTTPS necessário
+httpsInfo|Interactive needs a secure URL. Try the HTTPS version in your browser.|インタラクティブ表示にはHTTPSのURLが必要です。ブラウザでHTTPS版をお試しください。|El modo interactivo requiere una URL segura. Prueba la versión HTTPS en el navegador.|인터랙티브 모드에는 보안 주소가 필요합니다. 브라우저에서 HTTPS 버전을 열어 보세요.|交互模式需要安全网址，请在浏览器中尝试 HTTPS 版本。|Ce mode exige une URL sécurisée. Essayez la version HTTPS dans votre navigateur.|Für diesen Modus ist eine sichere URL nötig. Probiere die HTTPS-Version im Browser.|Este modo exige um endereço seguro. Tente a versão HTTPS no navegador.
+limitations|Web and Reader disable scripts and forms. Interactive may not support saved progress or embedded content. Sign in only on the original site.|ウェブとリーダーではスクリプトやフォームを無効にします。インタラクティブでも、セーブ機能や埋め込みが使えない場合があります。ログインは元サイトで行ってください。|Web y Lectura desactivan scripts y formularios. El modo interactivo puede impedir guardar o insertar contenido. Inicia sesión en el sitio original.|웹과 읽기 모드에서는 스크립트와 폼이 꺼집니다. 인터랙티브 모드에서도 저장이나 삽입이 안 될 수 있습니다. 로그인은 원래 사이트에서 하세요.|网页和阅读模式禁用脚本和表单。交互模式可能无法保存进度或嵌入页面。请在原网站登录。|Web et Lecture désactivent les scripts et formulaires. L’intégration et la sauvegarde peuvent échouer en mode interactif. Connectez-vous sur le site d’origine.|Web und Lesen deaktivieren Skripte und Formulare. Einbettung und Speichern können im interaktiven Modus scheitern. Nur auf der Originalseite anmelden.|Web e Leitura desativam scripts e formulários. O modo interativo pode não salvar o progresso ou exibir conteúdo incorporado. Entre no site original.
 mediaError|Playback failed. Try another video or open the official site.|再生できませんでした。別の動画を試すか、公式サイトで開いてください。|No se pudo reproducir. Prueba otro vídeo o abre el sitio oficial.|재생할 수 없습니다. 다른 동영상을 시도하거나 공식 사이트에서 여세요.|播放失败。请尝试其他视频或打开官方网站。|Lecture impossible. Essayez une autre vidéo ou ouvrez le site officiel.|Wiedergabe fehlgeschlagen. Versuche ein anderes Video oder öffne die offizielle Website.|Falha na reprodução. Tente outro vídeo ou abra o site oficial.
 report|Report a problem|不具合を報告|Informar de un problema|문제 신고|报告问题|Signaler un problème|Problem melden|Relatar um problema
 reportShort|Report|不具合を報告|Informar|문제 신고|反馈|Signaler|Melden|Relatar
@@ -563,7 +613,6 @@ about|How it works|使い方|Cómo funciona|사용 방법|使用说明|Mode d’
 instructions|Enter a public URL and choose Browse. Select a link on the page to keep browsing in Vela. Change modes if a page fails to load.|公開URLを入力して「開く」を押します。ページ内のリンクもVelaで開きます。読み込めない場合は表示モードを切り替えてください。|Introduce una URL pública y pulsa Abrir. Los enlaces se abren en Vela. Si algo falla, cambia de modo.|공개 URL을 입력하고 열기를 누르세요. 링크는 Vela에서 열립니다. 로드에 실패하면 모드를 바꿔 보세요.|输入公开网址并点击浏览。链接会在 Vela 中打开。加载失败时可切换模式。|Saisissez une URL publique et touchez Ouvrir. Les liens restent dans Vela. En cas d’échec, changez de mode.|Öffentliche URL eingeben und Öffnen wählen. Links öffnen sich in Vela. Bei Problemen die Ansicht wechseln.|Digite uma URL pública e toque em Abrir. Os links continuam no Vela. Se falhar, troque o modo.
 privacy|Privacy|プライバシー|Privacidad|개인정보|隐私|Confidentialité|Datenschutz|Privacidade
 privacyInfo|The selected service receives your IP address and the requested URL. Images and styles go through cors.dev. This is not a VPN. Use it only where permitted.|選んだサービスにIPアドレスとURLが送られます。画像やスタイルは cors.dev を経由します。VPN機能はありません。利用が認められた環境で使ってください。|El servicio recibe tu IP y la URL. Imágenes y estilos pasan por cors.dev. No es una VPN. Úsalo solo donde esté permitido.|선택한 서비스에 IP와 URL이 전송됩니다. 이미지와 스타일은 cors.dev를 거칩니다. VPN이 아닙니다. 허용된 환경에서만 사용하세요.|所选服务会收到你的 IP 地址和网址。图片和样式通过 cors.dev 加载。这不是 VPN。请仅在允许的环境下使用。|Le service reçoit votre IP et l’URL. Images et styles passent par cors.dev. Ce n’est pas un VPN. Respectez les règles locales.|Der Dienst sieht IP und URL. Bilder und Stile laufen über cors.dev. Kein VPN. Nur verwenden, wo es erlaubt ist.|O serviço recebe seu IP e a URL. Imagens e estilos passam por cors.dev. Não é uma VPN. Use onde for permitido.
-limitations|Sites that need scripts, logins, games or streaming may not work. Remote scripts and forms are disabled.|外部のスクリプトとフォームを無効化しています。ログイン、ゲーム、動画配信などは利用できない場合があります。|Sin scripts ni formularios externos. Los inicios de sesión, juegos y vídeos pueden fallar.|외부 스크립트와 양식은 차단됩니다. 로그인, 게임, 동영상이 작동하지 않을 수 있습니다.|已禁用外部脚本和表单。登录、游戏和视频可能无法使用。|Les scripts et formulaires externes sont désactivés. Les connexions, jeux et vidéos peuvent échouer.|Externe Skripte und Formulare sind deaktiviert. Anmeldungen, Spiele oder Streams können ausfallen.|Scripts e formulários externos estão desativados. Logins, jogos e vídeos podem falhar.
 session|Only this tab remembers your recent pages. Shortcuts, stars and preferences are saved on this device.|閲覧履歴はこのタブ内だけに保持します。ショートカット、星、設定はこの端末に保存します。|El historial se conserva en esta pestaña. Los favoritos y ajustes se guardan en el dispositivo.|기록은 이 탭에만 남습니다. 바로가기, 별표, 설정은 이 기기에 저장됩니다.|历史记录仅保留在本标签页。快捷方式、星标和偏好保存在本设备。|Historique limité à cet onglet. Les raccourcis, favoris et réglages sont stockés sur cet appareil.|Verlauf nur in diesem Tab. Links, Sterne und Einstellungen bleiben auf diesem Gerät.|O histórico fica nesta aba. Atalhos, favoritos e ajustes ficam no dispositivo.
 empty|No pages yet|履歴はありません|Aún no hay páginas|방문 기록 없음|暂无记录|Aucune page|Noch keine Seiten|Nenhuma página
 invalid|Enter a public website address, such as example.com.|example.com のような公開サイトのURLを入力してください。|Escribe una dirección pública como example.com.|example.com과 같은 공개 주소를 입력하세요.|请输入公开网址，例如 example.com。|Entrez une adresse publique comme example.com.|Öffentliche Adresse wie example.com eingeben.|Digite um endereço público como example.com.
@@ -581,6 +630,42 @@ noText|No readable content was found. This site may need JavaScript.|読み取�
 storage|Changes will last until this page closes.|変更はページを閉じるまで有効です。|Los cambios solo duran hasta cerrar.|변경 사항은 이 탭을 닫을 때까지 유지됩니다.|更改仅在关闭页面前有效。|Modifications temporaires pour cet onglet.|Änderungen gelten bis zum Schließen der Seite.|Alterações válidas até fechar a página.
 `.trim().split("\n").map((r) => r.split("|"));
   var strings = Object.fromEntries(Object.keys(languages).map((lang, i) => [lang, Object.fromEntries(rows.map((r) => [r[0], r[i + 1]]))]));
+
+  // client/address.js
+  function asUrl(raw, base) {
+    try {
+      let s = String(raw || "").trim();
+      if (!s || s.length > 4096 || /[\x00-\x1f\\]/.test(s)) return;
+      if (!base && !/^[a-z][a-z\d+.-]*:/i.test(s)) s = "https://" + s.replace(/^\/\//, "");
+      const u3 = new URL(s, base), host = u3.hostname.toLowerCase().replace(/\.$/, "");
+      if (!["http:", "https:"].includes(u3.protocol) || u3.username || u3.password || u3.port || u3.href.length > 4096) return;
+      if (!host.includes(".") || !/^([a-z0-9-]+\.)+[a-z][a-z0-9-]+$/.test(host)) return;
+      if (/(^|\.)(local|localhost|home|lan|intra|internal|arpa|invalid|test|onion|localdomain)$/.test(host)) return;
+      if (/^(proxy\.cors\.dev|r\.jina\.ai)$/.test(host)) return;
+      for (const key of u3.searchParams.keys()) {
+        if (/^(api[_-]?key|auth|access[_-]?token|token|password|passwd|secret|signature|x-amz-signature|session|sessionid|bearer)$/i.test(key)) return;
+      }
+      u3.hostname = host;
+      return u3;
+    } catch {
+      return;
+    }
+  }
+  function signInLink(u3) {
+    if (!u3) return false;
+    if (/^(?:accounts?|auth|sso|log(?:in|on)|signin|identity|idp|oauth)\./i.test(u3.hostname)) return true;
+    let path = u3.pathname;
+    try {
+      path = decodeURIComponent(path);
+    } catch {
+    }
+    return /(?:^|\/)(?:log[-_]?in|logon|sign[-_]?(?:in|up|on)|register|auth(?:enticate|orize)?|oauth2?|sso|session(?:s)?\/new|password(?:s)?|reset[-_]?password|ログイン)(?:[./;_-]|$)/i.test(path);
+  }
+  function gameTarget(raw) {
+    const u3 = asUrl(raw);
+    if (!u3 || u3.protocol !== "https:" || signInLink(u3)) return;
+    return u3.href;
+  }
 
   // vendor/marked/marked.esm.js
   function M() {
@@ -1880,25 +1965,6 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     ["WebProxySite", "https://webproxysite.com/"],
     ["BlockAway", "https://www.blockaway.net/"]
   ];
-  function asUrl(raw, base) {
-    try {
-      let s = String(raw || "").trim();
-      if (!s || s.length > 4096 || /[\x00-\x1f\\]/.test(s)) return;
-      if (!base && !/^[a-z][a-z\d+.-]*:/i.test(s)) s = "https://" + s.replace(/^\/\//, "");
-      const u3 = new URL(s, base), host = u3.hostname.toLowerCase().replace(/\.$/, "");
-      if (!["http:", "https:"].includes(u3.protocol) || u3.username || u3.password || u3.port || u3.href.length > 4096) return;
-      if (!host.includes(".") || !/^([a-z0-9-]+\.)+[a-z][a-z0-9-]+$/.test(host)) return;
-      if (/(^|\.)(local|localhost|home|lan|intra|internal|arpa|invalid|test|onion|localdomain)$/.test(host)) return;
-      if (/^(proxy\.cors\.dev|r\.jina\.ai)$/.test(host)) return;
-      for (const key of u3.searchParams.keys()) {
-        if (/^(api[_-]?key|auth|access[_-]?token|token|password|passwd|secret|signature|x-amz-signature|session|sessionid|bearer)$/i.test(key)) return;
-      }
-      u3.hostname = host;
-      return u3;
-    } catch {
-      return;
-    }
-  }
   function endpoint(u3, mode2 = "page") {
     const target = u3.href.split("#")[0];
     return mode2 === "reader" ? "https://r.jina.ai/" + target : "https://proxy.cors.dev/?url=" + encodeURIComponent(target);
@@ -2482,7 +2548,7 @@ Please report this to https://github.com/markedjs/marked.`, e) {
   var codes = ["loading", "timeout", "limit", "blocked", "missing", "format", "noText", "network", "partial", "simplified", "direct"];
   var issues = "https://github.com/Akimasa1111/q0845a2b67f5337/issues/new";
   function diagnostic(mode2, lang, error) {
-    const parts = ["Vela", { home: "Home", page: "Web", reader: "Reader", direct: "Direct" }[mode2] || "Home"];
+    const parts = ["Vela", { home: "Home", page: "Web", reader: "Reader", direct: "Direct", interactive: "Interactive" }[mode2] || "Home"];
     if (/^[a-z]{2}$/.test(lang)) parts.push(lang.toUpperCase());
     if (codes.includes(error?.code)) parts.push(error.code);
     if (Number.isInteger(error?.status) && error.status >= 400 && error.status < 600) parts.push("HTTP " + error.status);
@@ -2578,6 +2644,42 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     return form;
   }
 
+  // client/interactive.js
+  function mountInteractive(container, target, title2, expired) {
+    const frame2 = document.createElement("iframe");
+    frame2.title = title2;
+    frame2.setAttribute("sandbox", "allow-scripts");
+    frame2.setAttribute("credentialless", "");
+    frame2.setAttribute("allow", "camera 'none'; microphone 'none'; geolocation 'none'; payment 'none'; fullscreen 'none'; clipboard-read 'none'; clipboard-write 'none'");
+    frame2.referrerPolicy = "no-referrer";
+    frame2.src = "./interactive.html";
+    let port, live = true;
+    const timer = setTimeout(() => {
+      if (live) expired();
+    }, 12e3);
+    frame2.addEventListener("load", () => {
+      if (!live || !frame2.contentWindow) return;
+      const pair = new MessageChannel();
+      port = pair.port1;
+      port.onmessage = (e) => {
+        if (!live || e.data !== "vela:ready") return;
+        clearTimeout(timer);
+        port.postMessage(target);
+        port.close();
+      };
+      frame2.contentWindow.postMessage("vela:interactive", "*", [pair.port2]);
+    }, { once: true });
+    container.replaceChildren(frame2);
+    container.hidden = false;
+    return () => {
+      live = false;
+      clearTimeout(timer);
+      port?.close();
+      frame2.remove();
+      container.hidden = true;
+    };
+  }
+
   // client/main.js
   var $2 = (s) => document.querySelector(s);
   var $$ = (s) => [...document.querySelectorAll(s)];
@@ -2639,7 +2741,13 @@ Please report this to https://github.com/markedjs/marked.`, e) {
   var mediaTimer;
   var currentPreview = null;
   var activeMode = prefs.mode;
-  var directView = () => !!current && !!(youtubeRoute(current) || searchPage(current) || serviceRoute(current));
+  var liveSession = false;
+  var closeLive = null;
+  var canEmbed = location.protocol === "https:" || location.hostname === "localhost";
+  var selectedMode = () => liveSession ? "interactive" : prefs.mode;
+  var dedicated = (u3) => !!u3 && !!(signInLink(u3) || youtubeRoute(u3) || searchPage(u3) || serviceRoute(u3));
+  var directView = () => dedicated(current);
+  var provider = (m2) => m2 === "interactive" ? t("ytDirectLabel") : m2 === "reader" ? "Jina Reader" : "cors.dev";
   var viewMode = () => !current ? "home" : directView() ? "direct" : activeMode;
   function toast(msg) {
     const node = $2("#toast");
@@ -2667,8 +2775,10 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     $$("[data-hint]").forEach((n) => title(n, n.dataset.hint));
     $2("#heading").innerHTML = esc(t("heading")).replace(/([?？])$/, "<em>$1</em>");
     $2(".langName").textContent = languages[prefs.lang];
-    $$(".modeName").forEach((el) => el.textContent = t(prefs.mode));
-    $$(".provider").forEach((el) => el.textContent = prefs.mode === "reader" ? "Jina Reader" : "cors.dev");
+    $$(".modeName").forEach((el) => el.textContent = t(selectedMode()));
+    $$(".provider").forEach((el) => el.textContent = provider(selectedMode()));
+    $2(".subtitle").textContent = t(liveSession ? "interactiveInfo" : "subtitle");
+    updateEntry();
     frame.title = t(prefs.mode);
     $2(".count").textContent = directory.length;
     $2("#quickApps").innerHTML = Object.entries(services).map(([id, c]) => '<button data-action="quick" data-id="' + id + '" title="' + c.name + '" aria-label="' + c.name + '">' + appMark(id) + "<span>" + c.name + "</span></button>").join("");
@@ -2679,7 +2789,7 @@ Please report this to https://github.com/markedjs/marked.`, e) {
   }
   function navUI() {
     const app = directView();
-    $2("#viewer .provider").textContent = app ? t("ytDirectLabel") : activeMode === "reader" ? "Jina Reader" : "cors.dev";
+    $2("#viewer .provider").textContent = app ? t("ytDirectLabel") : provider(activeMode);
     $2("#viewer .modeName").textContent = t(activeMode);
     const outside = $2("#toOriginal");
     outside.hidden = !current || app;
@@ -2690,6 +2800,7 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     $2("#viewer [data-action=forward]").disabled = index >= sequence.length - 1;
     const saved = current && pins().some((p) => p.url === current.href);
     const el = $2("[data-action=pin]");
+    el.hidden = signInLink(current);
     el.classList.toggle("chosen", !!saved);
     title(el, saved ? "remove" : "savePage");
     el.setAttribute("aria-pressed", !!saved);
@@ -2724,12 +2835,14 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     } else if (k2 === "directory") {
       html = intro("outside") + '<div style="margin-top:8px;color:#ffb68e;font-size:.9rem;line-height:1.55">' + t("warning") + '</div><div class="section">' + directory.map(([name, href], i) => ({ name, href: i === 0 && prefs.lang === "ja" ? "https://hide.me/ja/proxy" : href, i, star: prefs.stars.includes(i) })).sort((a, b2) => Number(b2.star) - Number(a.star)).map(({ name, href, i, star }) => '<div class="row"><a class="detail" href="' + href + '" target="_blank" rel="noopener noreferrer"><strong>' + name + "</strong><small>" + new URL(href).hostname.replace(/^www\./, "") + "</small></a>" + ctrl("favorite", i, "Star", "favorite", star) + "</div>").join("") + "</div>";
     } else if (k2 === "about") {
-      html = "<p>" + t("instructions") + "</p><h3>" + t("mode") + "</h3><p>" + t("pageInfo") + " " + t("readerInfo") + '</p><p style="margin-top:10px">' + t("limitations") + "</p><h3>" + t("privacy") + "</h3><p>" + t("privacyInfo") + " " + t("warning") + "</p><h3>YouTube</h3><p>" + t("ytDirect") + '</p><p class="minor" style="margin-top:10px">' + t("session") + '</p><div class="buttonLine">' + action("directory", "directory") + action("settings", "settings") + "</div>";
+      html = "<p>" + t("instructions") + "</p><h3>" + t("mode") + "</h3><p>" + t("pageInfo") + " " + t("readerInfo") + "</p><h3>" + t("interactive") + "</h3><p>" + t("interactiveInfo") + '</p><p style="margin-top:10px">' + t("limitations") + "</p><h3>" + t("privacy") + "</h3><p>" + t("privacyInfo") + " " + t("warning") + "</p><h3>YouTube</h3><p>" + t("ytDirect") + '</p><p class="minor" style="margin-top:10px">' + t("session") + '</p><div class="buttonLine">' + action("directory", "directory") + action("settings", "settings") + "</div>";
     } else if (k2 === "settings") {
-      html = '<button class="row" data-action="language"><strong>' + t("language") + '</strong><span class="inline">' + languages[prefs.lang] + icon("ChevronDown") + '</span></button><button class="row" data-action="mode"><strong>' + t("mode") + '</strong><span class="inline">' + t(prefs.mode) + icon("ChevronDown") + "</span></button>" + toggle("autoReader", "autoInfo") + toggle("images", "lite") + toggle("dark") + '<div class="row"><strong>' + t("size") + '</strong><div class="choice">' + ctrl("smaller", 0, "Minus", "−") + '<span id="fs">' + prefs.size + "</span>" + ctrl("larger", 0, "Plus", "+") + '</div></div><button class="row" data-action="shortcuts"><strong>' + t("shortcuts") + "</strong>" + icon("Pencil") + '</button><button class="row" data-action="history"><strong>' + t("history") + "</strong>" + icon("History") + '</button><div class="section">' + intro("session") + "</div>" + action("about", "about", "textLink");
+      html = '<button class="row" data-action="language"><strong>' + t("language") + '</strong><span class="inline">' + languages[prefs.lang] + icon("ChevronDown") + '</span></button><button class="row" data-action="mode"><strong>' + t("mode") + '</strong><span class="inline">' + t(selectedMode()) + icon("ChevronDown") + "</span></button>" + toggle("autoReader", "autoInfo") + toggle("images", "lite") + toggle("dark") + '<div class="row"><strong>' + t("size") + '</strong><div class="choice">' + ctrl("smaller", 0, "Minus", "−") + '<span id="fs">' + prefs.size + "</span>" + ctrl("larger", 0, "Plus", "+") + '</div></div><button class="row" data-action="shortcuts"><strong>' + t("shortcuts") + "</strong>" + icon("Pencil") + '</button><button class="row" data-action="history"><strong>' + t("history") + "</strong>" + icon("History") + '</button><div class="section">' + intro("session") + "</div>" + action("about", "about", "textLink");
       html += '<button class="row" data-action="report">' + t("report") + icon("MessageSquareWarning") + "</button>";
     } else if (k2 === "mode") {
-      html = '<div class="modeCards">' + ["page", "reader"].map((m2) => '<button class="card ' + (m2 === prefs.mode ? "chosen" : "") + '" data-action="choose" data-id="' + m2 + '">' + icon(m2 === "page" ? "PanelsTopLeft" : "BookOpen") + "<span>" + t(m2) + "<small>" + t(m2 + "Info") + "</small></span>" + (m2 === prefs.mode ? icon("Check") : "") + "</button>").join("") + "</div>" + toggle("autoReader", "autoInfo") + intro("privacyInfo") + '<div class="section">' + intro("warning") + "</div>";
+      const choices = canEmbed ? ["page", "reader", "interactive"] : ["page", "reader"];
+      const chosen = current && !directView() ? activeMode : selectedMode();
+      html = '<div class="modeCards">' + choices.map((m2) => '<button class="card ' + (m2 === chosen ? "chosen" : "") + '" data-action="choose" data-id="' + m2 + '">' + icon({ page: "PanelsTopLeft", reader: "BookOpen", interactive: "Play" }[m2]) + "<span>" + t(m2) + "<small>" + t(m2 + "Info") + "</small></span>" + (m2 === chosen ? icon("Check") : "") + "</button>").join("") + "</div>" + toggle("autoReader", "autoInfo") + intro("privacyInfo") + '<div class="section">' + intro("warning") + "</div>";
     } else if (k2 === "history") {
       html = intro("session") + (recent.length ? '<div class="section">' + recent.map((p, i) => listRow(p.title, p.url, "recent", i, ctrl("forget", i, "X", "remove"))).join("") + "</div>" : '<p class="section">' + t("empty") + "</p>") + (recent.length || sequence.length ? action("wipe", "clear", "textLink") : "");
     } else if (k2 === "shortcuts") {
@@ -2863,6 +2976,10 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     link.click();
   }
   function stop() {
+    closeLive?.();
+    closeLive = null;
+    $2("#liveTools").hidden = true;
+    $2("#liveTools a").removeAttribute("href");
     currentPreview?.clear();
     currentPreview = null;
     $2("#apps").hidden = true;
@@ -2898,7 +3015,7 @@ Please report this to https://github.com/markedjs/marked.`, e) {
   function newURL(s, replace = false, loadPlayer = false) {
     let u3 = typedAddress(s, asUrl);
     if (!u3) return locError();
-    const app = serviceRoute(u3);
+    const app = !signInLink(u3) && serviceRoute(u3);
     if (app) u3 = asUrl(app.url);
     if (!u3) return locError();
     if (!replace) {
@@ -2914,12 +3031,49 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     visitPage(u3, false, loadPlayer);
   }
   function mode(m2) {
-    const changed = prefs.mode !== m2 || activeMode !== m2;
-    prefs.mode = m2;
+    if (!["page", "reader", "interactive"].includes(m2) || m2 === "interactive" && !canEmbed) return;
+    const changed = selectedMode() !== m2 || activeMode !== m2;
+    liveSession = m2 === "interactive";
     activeMode = m2;
-    persist();
+    if (!liveSession) {
+      prefs.mode = m2;
+      persist();
+    }
     render();
     if (current && changed && !directView()) visitPage(current);
+  }
+  function openInBrowser(u3, login) {
+    const dest = new URL(u3);
+    dest.protocol = "https:";
+    $2(".line").hidden = true;
+    $2("#viewer .engine").hidden = true;
+    $2("#toOriginal").hidden = true;
+    $2("#viewer .provider").textContent = t("ytDirectLabel");
+    diagnosis = null;
+    const heading = t(login ? "loginTitle" : "httpsTitle");
+    document.title = heading + " · Vela";
+    $2("#notice").innerHTML = icon("ExternalLink") + "<h2>" + heading + '</h2><strong dir="ltr">' + esc(dest.hostname) + "</strong><p>" + t(login ? "loginInfo" : "httpsInfo") + '</p><div class="buttonLine"><a class="primary inline" rel="noreferrer" href="' + esc(dest.href) + '">' + t("sameTab") + '</a><a class="secondary inline" rel="noopener noreferrer" target="_blank" href="' + esc(dest.href) + '">' + t("newTab") + "</a></div>";
+  }
+  function openInteractive(u3) {
+    const target = gameTarget(u3.href);
+    if (!target || !canEmbed) {
+      openInBrowser(u3, false);
+      return;
+    }
+    const tools = $2("#liveTools");
+    tools.hidden = false;
+    tools.querySelector("a").href = target;
+    $2("#notice").hidden = true;
+    $2(".line").hidden = true;
+    diagnosis = null;
+    lastPage = { title: u3.hostname };
+    remember(u3.hostname, target);
+    closeLive = mountInteractive($2("#liveBox"), target, t("interactive") + " · " + u3.hostname, () => {
+      closeLive?.();
+      closeLive = null;
+      tools.hidden = true;
+      showFailure({ code: "timeout" });
+    });
   }
   function scrollToHash(doc, u3) {
     if (!u3.hash) return;
@@ -3093,14 +3247,15 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     const code2 = ["timeout", "limit", "blocked", "missing", "format", "noText"].includes(err.code) ? err.code : "network";
     diagnosis = { code: code2, status: Number(err.status) || 0 };
     $2("#time").textContent = "";
+    const liveOffer = canEmbed && activeMode !== "interactive" && gameTarget(current.href) && ["network", "timeout", "noText"].includes(code2);
     document.title = t("failed") + " · Vela";
-    $2("#notice").innerHTML = icon("CircleAlert") + "<h2>" + t("failed") + "</h2><p>" + t(code2) + (diagnosis.status ? " (HTTP " + diagnosis.status + ")" : "") + '</p><div class="buttonLine">' + action("other", activeMode === "page" ? "tryReader" : "tryWeb", "primary") + action("reload", "retry") + '</div><div class="recoveryLinks">' + openDirect(current) + '<a class="inline directLink" rel="noreferrer" href="' + esc(current.href) + '">' + t("sameTab") + '</a><button data-action="report">' + icon("MessageSquareWarning") + t("report") + "</button></div>";
+    $2("#notice").innerHTML = icon("CircleAlert") + "<h2>" + t("failed") + "</h2><p>" + t(code2) + (diagnosis.status ? " (HTTP " + diagnosis.status + ")" : "") + '</p><div class="buttonLine">' + (liveOffer ? action("startLive", "interactiveDirect", "primary") : "") + action("other", activeMode === "page" ? "tryReader" : "tryWeb", liveOffer ? "secondary" : "primary") + action("reload", "retry") + '</div><div class="recoveryLinks">' + openDirect(current) + '<a class="inline directLink" rel="noreferrer" href="' + esc(current.href) + '">' + t("sameTab") + '</a><button data-action="report">' + icon("MessageSquareWarning") + t("report") + "</button></div>";
     $2("#notice").hidden = false;
     $2("#viewBody").scrollTop = 0;
   }
   async function visitPage(u3, force = false, loadPlayer = false, recovery = false) {
     stop();
-    activeMode = recovery ? "reader" : prefs.mode;
+    activeMode = recovery ? "reader" : selectedMode();
     controller = new AbortController();
     const ctr = controller, stamp = visit, opt = { mode: activeMode, images: prefs.images }, begin = performance.now();
     current = u3;
@@ -3121,6 +3276,10 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     $2(".line").hidden = false;
     navUI();
     window.scrollTo(0, 0);
+    if (signInLink(u3)) {
+      openInBrowser(u3, true);
+      return;
+    }
     const yt = youtubeRoute(u3);
     if (yt) {
       youtubePage(yt, loadPlayer);
@@ -3134,6 +3293,10 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     const service = serviceRoute(u3);
     if (service) {
       servicePage(service, loadPlayer);
+      return;
+    }
+    if (activeMode === "interactive") {
+      openInteractive(u3);
       return;
     }
     slowTimer = setTimeout(() => {
@@ -3181,16 +3344,19 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     box.value = value;
     box.dispatchEvent(new Event("input", { bubbles: true }));
   });
-  address.addEventListener("input", () => {
+  function updateEntry() {
     $2(".clear").hidden = !address.value;
     $2("#invalid").hidden = true;
     const link = $2("#startDirect"), u3 = typedAddress(address.value, asUrl);
-    link.hidden = !u3;
+    $2("#entryOptions").hidden = !u3;
+    $2("#entryOptions button").hidden = !u3 || !canEmbed || liveSession || dedicated(u3) || !gameTarget(u3.href);
     if (u3) {
+      if (signInLink(u3)) u3.protocol = "https:";
       link.href = u3.href;
       link.querySelector("bdi").textContent = u3.hostname;
     } else link.removeAttribute("href");
-  });
+  }
+  address.addEventListener("input", updateEntry);
   panel.addEventListener("click", (e) => {
     const b2 = panel.getBoundingClientRect();
     if (e.target === panel && (e.clientX < b2.left || e.clientX > b2.right || e.clientY < b2.top || e.clientY > b2.bottom)) panel.close();
@@ -3208,7 +3374,7 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     prefs[k2] = e.target.checked;
     persist();
     theme();
-    if (k2 === "images" && current && !directView()) visitPage(current);
+    if (k2 === "images" && current && !directView() && activeMode !== "interactive") visitPage(current);
   });
   document.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -3258,6 +3424,17 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     const k2 = el.dataset.action, id = el.dataset.id, i = Number(id);
     if (["language", "settings", "directory", "about", "mode", "history", "shortcuts", "new", "report"].includes(k2)) return renderPanel(k2);
     switch (k2) {
+      case "startLive": {
+        if (current) mode("interactive");
+        else {
+          const u3 = typedAddress(address.value, asUrl);
+          if (!u3 || !gameTarget(u3.href) || dedicated(u3)) return locError();
+          address.blur();
+          mode("interactive");
+          newURL(u3.href);
+        }
+        break;
+      }
       case "yahooSearch":
         newURL("https://search.yahoo.co.jp/search");
         break;
@@ -3351,7 +3528,7 @@ Please report this to https://github.com/markedjs/marked.`, e) {
         if (index < sequence.length - 1) newURL(sequence[++index], true);
         break;
       case "reload":
-        if (current) visitPage(current, true, !!$2("#ytPlayer") || !!currentPreview?.reload(), activeMode !== prefs.mode);
+        if (current) visitPage(current, true, !!$2("#ytPlayer") || !!currentPreview?.reload(), activeMode === "reader" && activeMode !== selectedMode());
         break;
       case "other":
         mode(activeMode === "reader" ? "page" : "reader");
