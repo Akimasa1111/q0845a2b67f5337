@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Vela is a multilingual web proxy for public pages. View a site, read an article, or keep your favorite links close.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'sha256-FHZlbTgsjVWKup9XmAZ7L3JprjxXckXZe0457zDvrRw='; style-src 'unsafe-inline'; img-src data: https://proxy.cors.dev; connect-src https://proxy.cors.dev https://r.jina.ai; frame-src 'self' about: https://www.youtube-nocookie.com/embed/; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'sha256-MtpKDAM6UWulKvc1UTd7zPgabxvqxS1BOkk4ZjSohFs='; style-src 'unsafe-inline'; img-src data: https://proxy.cors.dev; connect-src https://proxy.cors.dev https://r.jina.ai; frame-src 'self' about: https://www.youtube-nocookie.com/embed/; object-src 'none'; form-action 'none'">
 <title>Vela · Web Proxy</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2052%2048%22%20width%3D%2248%22%20height%3D%2244%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22pl%22%20x1%3D%228%22%20x2%3D%2240%22%20y1%3D%225%22%20y2%3D%2243%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%23ffcd8b%22%2F%3E%3Cstop%20offset%3D%22.49%22%20stop-color%3D%22%23ff8559%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fb5339%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2224%22%20r%3D%2217%22%20fill%3D%22url(%23pl)%22%2F%3E%3Cpath%20d%3D%22M8%2026C-6%2043%2019%2035%2034%2026%2041%2022%2045%2018%2046%2014%22%20stroke%3D%22%230b0d19%22%20stroke-width%3D%224.5%22%2F%3E%3Cpath%20d%3D%22M10%2023C-11%2045%2022%2034%2039%2022%2052%2013%2052%208%2040%2012%22%20stroke%3D%22%23ff9465%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M13%2028C23%2024%2030%2019%2037%2013L30%2028L26%2024L13%2028Z%22%20fill%3D%22%23fff1e5%22%20opacity%3D%22.95%22%2F%3E%3C%2Fsvg%3E">
 <style>*{box-sizing:border-box}
@@ -165,10 +165,71 @@ input[type=checkbox]:checked{background:#f48a5a}input[type=checkbox]:checked::af
  .ytNote{font-size:.88rem;align-items:flex-start;text-align:left}
 }
 
+/* Reporting and page recovery */
+.footActions,.includeSite,.reportInfo,.reportContext,.reportActions,.recoveryLinks,#viewNote,#googleForm{display:flex;align-items:center}
+.footActions{gap:clamp(14px,2.3vw,34px)}
+.viewerFoot [data-action=report]{width:auto;gap:7px;color:#ffba97;font-weight:550;padding:0 6px}
+.viewerFoot [data-action=simplify][aria-pressed=true]{color:var(--accent)}
+.viewerFoot .provider,.viewerFoot #time{white-space:nowrap}
+#reportForm{display:grid;gap:16px}
+#reportForm select,#reportForm textarea,#googleForm input{width:100%;min-width:0;display:block;font:inherit;font-size:1rem;line-height:1.45;padding:12px;border:1px solid #ffffff2e;border-radius:12px;background:#0f111e;color:#fff}
+#reportForm select,#reportForm textarea{margin-top:7px}
+#reportForm textarea{resize:vertical;min-height:80px}
+#reportForm textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#reportForm textarea::placeholder,#googleForm input::placeholder{color:#a2a4b7}
+.reportContext{gap:10px;color:#ffbf9f;font-size:.91rem;font-weight:550;line-height:1.4}
+.reportField,.includeSite{font-size:.92rem;line-height:1.45;color:#e7e8f2;font-weight:500}
+.includeSite{gap:12px;min-height:44px;cursor:pointer}
+.includeSite input{margin:0}
+.includeSite bdi{display:block;color:var(--muted);font-weight:400}
+.reportInfo{align-items:flex-start;gap:10px;border-top:1px solid var(--stroke);padding-top:14px}
+#contents .reportInfo p{font-size:.865rem;line-height:1.56;color:#c8c9da}
+.reportInfo .ic{margin-top:2px;color:#bcbdd0;width:17px;height:17px}
+.reportActions{gap:10px;align-items:stretch}
+.reportActions button{flex:1 1 0;padding:10px;line-height:1.25;font-size:.94rem;overflow-wrap:normal}
+.reportActions .ic,.directLink .ic,.recoveryLinks button .ic,#googleForm .ic{width:17px;height:17px;flex:none}
+#reportMessage{font-size:.91rem;line-height:1.5;color:#b2f1d2}
+#reportMessage.bad{color:#ffb68d}
+#reportForm #manualCopy{margin:0}
+.recoveryLinks{justify-content:center;flex-wrap:wrap;gap:4px 22px}
+.recoveryLinks button,.directLink{font-size:.92rem;gap:7px}
+#notice .recoveryLinks button,.directLink{color:#ffb58f}
+.directLink:hover,.recoveryLinks button:hover,.footActions button:hover{color:#ffd8bd}
+#viewNote{gap:14px;flex:none;justify-content:center;line-height:1.42;padding:4px 16px;background:#1d2031;border-bottom:1px solid var(--stroke);font-size:.88rem;color:#e0e0ef}
+#viewNote .directLink{flex:none;font-size:.88rem}
+#viewNote .iconBtn{width:36px;min-width:36px;min-height:36px;flex:none}
+#googleForm{gap:10px;width:100%;margin-top:8px}
+#googleForm .primary{flex:none}
+#googleForm input{background:var(--glass);padding:13px 15px}
+@media(max-width:1160px){.via{position:static;transform:none;text-align:center}footer{flex-wrap:wrap}.footActions{gap:14px}}
+@media(max-width:900px){.via{width:100%;order:3;justify-content:center}footer{row-gap:2px}.viewerFoot{gap:5px}}
+@media(max-width:640px){
+ #viewNote{display:grid;grid-template-columns:1fr auto;gap:0 8px;padding:9px 12px 0;font-size:.82rem}
+ #viewNote .directLink{justify-self:start;font-size:.82rem;min-height:36px}
+ #viewNote .iconBtn{grid-column:2;grid-row:1/3}
+ .viewerFoot [data-action=report]{padding-inline:3px;gap:5px}
+}
+@media(max-width:540px){
+ .footActions [data-action=about] span{display:none}
+ .footActions [data-action=about]{width:36px}
+ .viewerFoot .provider{display:none}
+ #host{margin-right:auto}
+ .footActions{gap:9px}
+ #reportForm{gap:13px}
+}
+@media(max-width:455px){
+ .reportActions{flex-direction:column}
+ .reportActions button{flex:auto}
+ .viewerFoot{gap:2px}
+ #googleForm{flex-direction:column}
+ #googleForm .primary{width:100%}
+}
+@media(max-width:390px){.viewerFoot button{width:34px}.viewerFoot [data-action=report]{max-width:33%}.footActions{gap:6px}footer .count{display:none}}
+@media(max-height:500px){#viewNote{display:flex;padding:0 8px}#viewNote .directLink{max-width:28%}}
 </style>
 </head>
 <body>
-<svg aria-hidden="true" focusable="false" class="sprites" xmlns="http://www.w3.org/2000/svg"><symbol id="i-History" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></symbol><symbol id="i-Languages" viewBox="0 0 24 24"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></symbol><symbol id="i-ChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></symbol><symbol id="i-Settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></symbol><symbol id="i-Globe2" viewBox="0 0 24 24"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"></path><path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"></path><path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"></path><circle cx="12" cy="12" r="10"></circle></symbol><symbol id="i-X" viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></symbol><symbol id="i-PanelsTopLeft" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path></symbol><symbol id="i-LayoutGrid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></symbol><symbol id="i-CircleHelp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></symbol><symbol id="i-House" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></symbol><symbol id="i-ChevronLeft" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"></path></symbol><symbol id="i-ChevronRight" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></symbol><symbol id="i-RotateCw" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></symbol><symbol id="i-Search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></symbol><symbol id="i-Bookmark" viewBox="0 0 24 24"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"></path></symbol><symbol id="i-Copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></symbol><symbol id="i-Plus" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="M12 5v14"></path></symbol><symbol id="i-Minus" viewBox="0 0 24 24"><path d="M5 12h14"></path></symbol><symbol id="i-Pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></symbol><symbol id="i-Star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></symbol><symbol id="i-Check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></symbol><symbol id="i-BookOpen" viewBox="0 0 24 24"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></symbol><symbol id="i-Trash2" viewBox="0 0 24 24"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></symbol><symbol id="i-CircleAlert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></symbol></svg>
+<svg aria-hidden="true" focusable="false" class="sprites" xmlns="http://www.w3.org/2000/svg"><symbol id="i-History" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></symbol><symbol id="i-Languages" viewBox="0 0 24 24"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></symbol><symbol id="i-ChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></symbol><symbol id="i-Settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></symbol><symbol id="i-Globe2" viewBox="0 0 24 24"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"></path><path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"></path><path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"></path><circle cx="12" cy="12" r="10"></circle></symbol><symbol id="i-X" viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></symbol><symbol id="i-PanelsTopLeft" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path></symbol><symbol id="i-LayoutGrid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></symbol><symbol id="i-MessageSquareWarning" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path><path d="M12 15h.01"></path><path d="M12 7v4"></path></symbol><symbol id="i-CircleHelp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></symbol><symbol id="i-House" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></symbol><symbol id="i-ChevronLeft" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"></path></symbol><symbol id="i-ChevronRight" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></symbol><symbol id="i-RotateCw" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></symbol><symbol id="i-Search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></symbol><symbol id="i-Bookmark" viewBox="0 0 24 24"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"></path></symbol><symbol id="i-BookOpenText" viewBox="0 0 24 24"><path d="M12 5v16"></path><path d="M16 13h2"></path><path d="M16 9h2"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path><path d="M6 13h2"></path><path d="M6 9h2"></path></symbol><symbol id="i-Copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></symbol><symbol id="i-Plus" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="M12 5v14"></path></symbol><symbol id="i-Minus" viewBox="0 0 24 24"><path d="M5 12h14"></path></symbol><symbol id="i-Pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></symbol><symbol id="i-Star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></symbol><symbol id="i-Check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></symbol><symbol id="i-BookOpen" viewBox="0 0 24 24"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></symbol><symbol id="i-Trash2" viewBox="0 0 24 24"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></symbol><symbol id="i-CircleAlert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></symbol><symbol id="i-ExternalLink" viewBox="0 0 24 24"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></symbol></svg>
 <div id="home">
   <div class="sky" aria-hidden="true"></div>
   <header class="top">
@@ -197,7 +258,10 @@ input[type=checkbox]:checked{background:#f48a5a}input[type=checkbox]:checked::af
   <footer>
     <button data-action="directory"><i data-icon="LayoutGrid"></i><span data-t="directory"></span><span class="count">13</span></button>
     <span class="via"><span class="provider">cors.dev</span><span>·</span><span data-t="public"></span></span>
-    <button data-action="about"><i data-icon="CircleHelp"></i><span data-t="about"></span></button>
+    <div class="footActions">
+      <button data-action="report" data-hint="report"><i data-icon="MessageSquareWarning"></i><span data-t="reportShort"></span></button>
+      <button data-action="about" data-hint="about"><i data-icon="CircleHelp"></i><span data-t="about"></span></button>
+    </div>
   </footer>
 </div>
 <div id="viewer" hidden>
@@ -212,12 +276,20 @@ input[type=checkbox]:checked{background:#f48a5a}input[type=checkbox]:checked::af
     <button data-action="settings" data-hint="settings"><i data-icon="Settings"></i></button>
   </div>
   <div class="line" hidden></div>
+  <aside id="viewNote" hidden></aside>
   <div id="viewBody">
     <section id="youtube" hidden></section>
     <div id="notice" role="status"></div>
     <iframe hidden id="document" title="Page" sandbox="allow-same-origin" referrerpolicy="no-referrer"></iframe>
   </div>
-  <div class="viewerFoot"><b id="host"></b><span class="provider"></span><span id="time"></span><button data-action="copy" data-hint="copy"><i data-icon="Copy"></i></button><button data-action="directory" data-hint="directory"><i data-icon="LayoutGrid"></i></button><button data-action="about" data-hint="about"><i data-icon="CircleHelp"></i></button></div>
+  <div class="viewerFoot">
+    <b id="host"></b><span class="provider"></span><span id="time"></span>
+    <button data-action="simplify" data-hint="simplify" aria-pressed="false" hidden><i data-icon="BookOpenText"></i></button>
+    <button data-action="copy" data-hint="copy"><i data-icon="Copy"></i></button>
+    <button data-action="directory" data-hint="directory"><i data-icon="LayoutGrid"></i></button>
+    <button data-action="about" data-hint="about"><i data-icon="CircleHelp"></i></button>
+    <button data-action="report" data-hint="report"><i data-icon="MessageSquareWarning"></i><span data-t="reportShort"></span></button>
+  </div>
 </div>
 <dialog id="panel" aria-labelledby="panelTitle">
   <div class="panelHead"><h2 id="panelTitle"></h2><button class="circle" data-action="close" data-hint="close"><i data-icon="X"></i></button></div>
@@ -291,6 +363,36 @@ input[type=checkbox]:checked{background:#f48a5a}input[type=checkbox]:checked::af
   // client/languages.js
   var languages = { en: "English", ja: "日本語", es: "Español", ko: "한국어", zh: "简体中文", fr: "Français", de: "Deutsch", pt: "Português" };
   var rows = `
+report|Report a problem|不具合を報告|Informar de un problema|문제 신고|报告问题|Signaler un problème|Problem melden|Relatar um problema
+reportShort|Report|不具合を報告|Informar|문제 신고|反馈|Signaler|Melden|Relatar
+bugType|What went wrong?|どのような問題ですか？|¿Qué ocurrió?|어떤 문제가 있나요?|遇到了什么问题？|Quel est le problème ?|Was ist passiert?|O que aconteceu?
+bugPick|Choose a problem|問題の種類を選択|Elige un problema|문제를 선택하세요|请选择问题类型|Choisissez un problème|Problem auswählen|Selecione um problema
+bugBlank|Blank page|白い画面・何も表示されない|Página en blanco|빈 화면|页面空白|Page blanche|Leere Seite|Página em branco
+bugLoad|Slow or failed loading|読み込みが遅い・失敗する|Carga lenta o fallida|로딩 지연 또는 실패|加载缓慢或失败|Chargement lent ou impossible|Lädt langsam oder gar nicht|Carregamento lento ou com falha
+bugLayout|Broken layout or missing images|表示崩れ・画像が出ない|Diseño incorrecto o faltan imágenes|화면 깨짐 또는 이미지 누락|布局异常或图片丢失|Mise en page ou images|Layoutfehler oder fehlende Bilder|Layout incorreto ou imagens ausentes
+bugControl|Link or button not working|リンク・ボタンが動かない|Fallo de enlace o botón|링크 또는 버튼 오류|链接或按钮无效|Lien ou bouton inactif|Link oder Schaltfläche defekt|Link ou botão não funciona
+bugMedia|Video or audio won’t play|動画・音声が再生できない|El vídeo o el audio no se reproduce|동영상 또는 오디오 재생 오류|视频或音频无法播放|Problème vidéo ou audio|Video oder Audio spielt nicht ab|Vídeo ou áudio não reproduz
+bugOther|Something else|その他|Otro problema|기타|其他问题|Autre problème|Sonstiges|Outro problema
+bugDetails|Details|状況の説明|Detalles|상세 정보|详细信息|Détails|Details|Detalhes
+bugDescribe|Describe what you tried and what happened.|試した操作と、実際に起きたことを書いてください。|Describe qué intentaste y qué pasó.|시도한 작업과 결과를 적어 주세요.|请描述你的操作和遇到的问题。|Décrivez vos actions et le résultat.|Was hast du versucht und was ist passiert?|Descreva o que tentou e o que aconteceu.
+bugDomain|Include the domain only|ドメイン名だけを追加|Incluir solo el dominio|도메인 이름만 추가|仅附上域名|Inclure le domaine seul|Nur die Domain hinzufügen|Incluir apenas o domínio
+bugInfo|Leave out personal details. Copy to share in chat or open a draft on GitHub. Posting there makes the report public.|個人情報は書かないでください。コピーしてチャットに貼るか、GitHubに下書きを送れます。GitHubで投稿すると一般公開されます。|Omite datos personales. Copia para el chat o abre un borrador en GitHub. Si lo publicas, será visible para todos.|개인정보를 제외하세요. 채팅에 복사하거나 GitHub에서 초안을 열 수 있습니다. 게시하면 모두에게 공개됩니다.|请勿填写个人信息。可复制到聊天中或在 GitHub 打开草稿。在 GitHub 发布后，所有人均可查看。|Évitez les données personnelles. Copiez le rapport dans le chat ou ouvrez un brouillon sur GitHub. Une fois publié, il sera public.|Keine persönlichen Daten angeben. Für den Chat kopieren oder Entwurf auf GitHub öffnen. Der Beitrag ist nach dem Absenden öffentlich.|Não inclua dados pessoais. Copie para o chat ou abra um rascunho no GitHub. Se publicar, todos poderão ver o relato.
+bugCopy|Copy report|報告をコピー|Copiar informe|보고서 복사|复制报告|Copier le rapport|Bericht kopieren|Copiar relato
+bugGithub|Draft on GitHub|GitHubで下書き|Borrador en GitHub|GitHub 초안 열기|在 GitHub 创建草稿|Brouillon GitHub|GitHub-Entwurf|Rascunho no GitHub
+bugCopied|Copied. Paste the report into your chat to share it.|コピーしました。このチャットに貼り付けて送れます。|Copiado. Pégalo en el chat para compartirlo.|복사했습니다. 채팅에 붙여 넣어 공유하세요.|已复制。粘贴到聊天中即可分享。|Copié. Collez le rapport dans le chat.|Kopiert. Füge den Bericht im Chat ein.|Copiado. Cole no chat para compartilhar.
+bugManual|Select and copy the report below.|下の報告文を選択してコピーしてください。|Selecciona y copia el informe de abajo.|아래 내용을 선택해 복사하세요.|请选中并复制下方报告。|Sélectionnez et copiez le texte ci-dessous.|Bericht unten markieren und kopieren.|Selecione e copie o relato abaixo.
+bugPrivate|Remove links, email addresses and passwords before sharing.|共有前にURL、メールアドレス、パスワードなどを削除してください。|Elimina enlaces, correos y contraseñas.|링크, 이메일, 비밀번호를 지워 주세요.|请删除链接、电子邮件地址和密码。|Retirez les liens, les adresses e-mail et les mots de passe.|Links, E-Mail-Adressen und Passwörter entfernen.|Remova links, e-mails e senhas.
+simplify|Simplify layout|シンプル表示に切り替え|Simplificar diseño|간단히 보기|简化布局|Simplifier la page|Layout vereinfachen|Simplificar layout
+restoreLayout|Restore page layout|元の表示に戻す|Restaurar diseño|원래 화면 복원|恢复原布局|Rétablir la mise en page|Layout wiederherstellen|Restaurar layout
+simpleInfo|Simplified layout. Some controls may be unavailable.|シンプル表示中です。一部の操作は利用できません。|Vista sencilla. Algunos controles pueden no funcionar.|간단히 보기에서는 일부 기능이 제한됩니다.|已简化布局，部分控件可能无法使用。|Vue simplifiée. Certaines commandes peuvent manquer.|Vereinfachte Ansicht. Einige Funktionen fehlen eventuell.|Layout simplificado. Alguns controles podem não funcionar.
+partialInfo|This preview shows links and text. Interactive features may be unavailable.|リンクとテキストのプレビューです。一部の機能は使えません。|Vista previa de enlaces y texto. Algunas funciones pueden faltar.|링크와 텍스트 미리보기입니다. 일부 기능이 제한됩니다.|仅预览链接和文字，部分交互功能可能不可用。|Aperçu des liens et du texte. Certaines fonctions peuvent manquer.|Vorschau mit Text und Links. Einige Funktionen fehlen eventuell.|Prévia de texto e links. Alguns recursos podem não funcionar.
+openDirect|Open without proxy|プロキシを通さず開く|Abrir sin proxy|프록시 없이 열기|直接打开原网站|Ouvrir sans proxy|Ohne Proxy öffnen|Abrir sem proxy
+tryReader|Try Reader|リーダーで試す|Probar lectura|리더로 열기|尝试阅读模式|Essayer le lecteur|Lesemodus testen|Testar leitor
+tryWeb|Try Web|ウェブで試す|Probar web|웹으로 열기|尝试网页模式|Essayer le mode web|Webansicht testen|Testar Web
+stillLoading|Taking longer than usual|読み込みに時間がかかっています|Está tardando más de lo normal|평소보다 오래 걸리고 있습니다|加载时间较长|Le chargement prend du temps|Das Laden dauert länger|Está levando mais tempo
+timeout|Loading timed out. Retry or switch modes.|読み込みがタイムアウトしました。再試行するか表示モードを切り替えてください。|Se agotó el tiempo. Reintenta o cambia el modo.|시간이 초과되었습니다. 다시 시도하거나 모드를 바꾸세요.|加载超时。请重试或切换模式。|Délai dépassé. Réessayez ou changez de mode.|Zeitüberschreitung. Erneut versuchen oder Modus wechseln.|Tempo esgotado. Tente novamente ou altere o modo.
+googlePrompt|Search Google|Googleで検索|Buscar en Google|Google 검색|Google 搜索|Rechercher sur Google|Google durchsuchen|Pesquisar no Google
+googleDirect|Search opens Google in a new tab without the proxy.|検索すると、プロキシを通さずにGoogleが別タブで開きます。|La búsqueda abre Google en otra pestaña sin proxy.|검색하면 프록시 없이 새 탭에서 Google이 열립니다.|搜索将直接在新标签页打开 Google，不经过代理。|La recherche ouvre Google dans un nouvel onglet sans proxy.|Die Suche öffnet Google ohne Proxy in einem neuen Tab.|A pesquisa abre o Google em outra aba sem proxy.
 ytSearch|Search|検索|Buscar|검색|搜索|Rechercher|Suchen|Buscar
 ytPrompt|Search YouTube or paste a video link|YouTubeを検索、または動画URLを貼り付け|Busca en YouTube o pega un enlace|YouTube 검색 또는 동영상 링크 붙여넣기|搜索 YouTube 或粘贴视频链接|Recherche ou lien vidéo YouTube|YouTube-Suche oder Videolink|Pesquise ou cole um link de vídeo
 ytGuide|Paste a video link to watch here. Search opens YouTube in a new tab.|動画のURLを貼るとここで再生できます。検索結果はYouTubeの別タブで開きます。|Pega un enlace para ver el vídeo aquí. La búsqueda abre YouTube en otra pestaña.|동영상 링크를 붙여 넣어 여기서 시청하세요. 검색 결과는 새 탭에서 열립니다.|粘贴视频链接即可在此播放。搜索结果将在新的 YouTube 标签页中打开。|Collez un lien pour lire la vidéo ici. La recherche ouvre YouTube dans un autre onglet.|Videolink hier einfügen und ansehen. Die Suche öffnet YouTube in einem neuen Tab.|Cole um link para assistir aqui. A pesquisa abre o YouTube em outra aba.
@@ -1572,6 +1674,67 @@ Please report this to https://github.com/markedjs/marked.`, e) {
   var Xt = b.parse;
   var Jt = x.lex;
 
+  // client/display.js
+  function placeholderText(raw) {
+    const s = raw.trim().replace(/\s+/g, " ").slice(0, 400);
+    return /^(?:(?:please )?(?:wait|loading|just a moment|one moment|読み込み中|ロード中|しばらくお待ちください|正在加载|加载中|불러오는 중|로딩 중|cargando|chargement|wird geladen|carregando)(?: (?:please wait|content|page|app))?[\s.…!！]*)+$/i.test(s) || s.length < 340 && /^(?:you (?:need to|must) |please |this (?:site|page|app) (?:needs|requires) )?(?:enable |turn on )?javascript (?:is (?:disabled|not available)|to (?:run|view|use|continue)|must be enabled|for this site)|^javascript\s*を有効にして/i.test(s);
+  }
+  function directSearch(u3) {
+    return !!u3 && /^(?:www\.)?google\.(?:com|co\.jp|jp|co\.uk|ca|com\.au|de|fr|es|it|com\.br|co\.kr)$/.test(u3.hostname) && ["/", "/webhp"].includes(u3.pathname) && !u3.searchParams.has("q");
+  }
+  function searchLink(query) {
+    const link = new URL("https://www.google.com/search");
+    link.searchParams.set("q", query.trim().slice(0, 500));
+    return link.href;
+  }
+  function appLimit(u3) {
+    if (/^(?:www\.|mobile\.)?(?:x\.com|twitter\.com)$/.test(u3.hostname) && /^\/(?:home|explore)?\/?$/.test(u3.pathname)) return "simplified";
+    if (/^(?:open\.spotify\.com|(?:www\.)?(?:instagram\.com|tiktok\.com)|discord\.com)$/.test(u3.hostname)) return "partial";
+    return "";
+  }
+  function blankView(doc) {
+    const win = doc.defaultView;
+    if (!win || win.innerWidth < 1 || win.innerHeight < 1) return false;
+    const body2 = doc.body, range = doc.createRange();
+    const inView = (b2) => b2.width > 1 && b2.height > 1 && b2.bottom > 0 && b2.top < win.innerHeight && b2.right > 0 && b2.left < win.innerWidth;
+    const hidden = /* @__PURE__ */ new WeakMap();
+    function concealed(node) {
+      if (!node) return false;
+      if (!hidden.has(node)) {
+        const s = win.getComputedStyle(node);
+        hidden.set(node, s.display === "none" || s.visibility === "hidden" || Number(s.opacity) === 0 || concealed(node.parentElement));
+      }
+      return hidden.get(node);
+    }
+    const walk = doc.createTreeWalker(body2, 4);
+    let n, seen = 0;
+    while (seen++ < 230 && (n = walk.nextNode())) {
+      if (!n.textContent.trim() || concealed(n.parentElement)) continue;
+      range.selectNodeContents(n);
+      if (inView(range.getBoundingClientRect())) return false;
+    }
+    for (const im of Array.from(body2.querySelectorAll("img[data-image]")).slice(0, 40)) {
+      const box = im.getBoundingClientRect();
+      if (!im.hidden && !concealed(im) && box.width >= 20 && box.height >= 20 && inView(box)) return false;
+    }
+    return true;
+  }
+  function layoutSwitch(doc, css) {
+    const sheet = doc.head.querySelector("style"), original = sheet.textContent;
+    let inline = null;
+    return (simple2) => {
+      if (simple2 && !inline) {
+        inline = Array.from(doc.body.querySelectorAll("[style]"), (el) => [el, el.getAttribute("style")]);
+        for (const [el] of inline) el.removeAttribute("style");
+        sheet.textContent = css;
+      } else if (!simple2 && inline) {
+        sheet.textContent = original;
+        for (const [el, style] of inline) el.setAttribute("style", style);
+        inline = null;
+      }
+    };
+  }
+
   // client/relay.js
   var directory = [
     ["hide.me", "https://hide.me/en/proxy"],
@@ -1795,7 +1958,7 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     }
     for (const child of tree.childNodes) walk(child, output.content, 0);
     const readable = output.content.textContent.trim();
-    if (!readable && !imgSet.size) throw fail("noText");
+    if (!readable && !imgSet.size || placeholderText(readable)) throw fail("noText");
     const firstTitle = output.content.querySelector("h1");
     if (!title2) title2 = firstTitle?.textContent.trim().slice(0, 200) || source.hostname;
     if (reader && !firstTitle && title2 !== source.hostname) {
@@ -1808,8 +1971,9 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     const framePolicy = "default-src 'none';base-uri 'none';form-action 'none';style-src 'unsafe-inline';img-src https://proxy.cors.dev;script-src 'none';connect-src 'none'";
     const prefix = '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="' + framePolicy + '"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><style>';
     const css = reader ? baseCSS + readerCSS : (styles.trim() ? styles : baseCSS) + "\nhtml,body{overflow:auto!important;min-width:0!important;max-width:100%!important}img{max-width:100%;height:auto}a[data-pos]{cursor:pointer}*{animation:none!important;transition:none!important}";
-    return { title: title2, links, content: prefix + css + "</style></head><body>" + output.innerHTML + "</body></html>" };
+    return { title: title2, links, imageOnly: !readable, content: prefix + css + "</style></head><body>" + output.innerHTML + "</body></html>" };
   }
+  var simpleCSS = baseCSS + readerCSS + "body{max-width:51rem;font-family:system-ui,sans-serif}a[data-pos]{cursor:pointer}a+a{margin-inline-start:.5em}nav a,footer a{display:inline-block;margin:2px 6px}table{font-size:1em}";
   var PageCache = class {
     constructor() {
       this.map = /* @__PURE__ */ new Map();
@@ -1843,6 +2007,107 @@ Please report this to https://github.com/markedjs/marked.`, e) {
       this.size = 0;
     }
   };
+
+  // client/report.js
+  var kinds = ["bugBlank", "bugLoad", "bugLayout", "bugControl", "bugMedia", "bugOther"];
+  var codes = ["loading", "timeout", "limit", "blocked", "missing", "format", "noText", "network", "partial", "simplified", "direct"];
+  var issues = "https://github.com/Akimasa1111/q0845a2b67f5337/issues/new";
+  function diagnostic(mode2, lang, error) {
+    const parts = ["Vela", { home: "Home", page: "Web", reader: "Reader", direct: "Direct" }[mode2] || "Home"];
+    if (/^[a-z]{2}$/.test(lang)) parts.push(lang.toUpperCase());
+    if (codes.includes(error?.code)) parts.push(error.code);
+    if (Number.isInteger(error?.status) && error.status >= 400 && error.status < 600) parts.push("HTTP " + error.status);
+    return parts.join(" · ");
+  }
+  function suggestedKind(error) {
+    if (error?.code === "noText") return "bugBlank";
+    if (["loading", "timeout", "limit", "blocked", "missing", "format", "network"].includes(error?.code)) return "bugLoad";
+    if (error?.code === "simplified") return "bugLayout";
+    return "";
+  }
+  function buildReport({ kind, description, context, host, includeHost }, t2) {
+    if (!kinds.includes(kind)) return { invalid: "bugPick" };
+    const note = description.trim().slice(0, 420);
+    if (kind === "bugOther" && !note) return { invalid: "bugDescribe" };
+    if (/https?:\/\/|www\.|[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:password|secret|cookie|token|api[_-]?key|パスワード)\s*[:=：]|\bBearer +\S+/i.test(note)) return { invalid: "bugPrivate" };
+    const title2 = "[Vela] " + t2(kind);
+    const site = includeHost && /^[a-z0-9.-]{1,253}$/i.test(host || "") ? host : "";
+    const body2 = [context, site].filter(Boolean).join("\n") + (note ? "\n\n" + note : "");
+    const issue = new URL(issues);
+    issue.searchParams.set("title", title2);
+    issue.searchParams.set("body", body2.replace(/^/gm, "    "));
+    return { copy: title2 + "\n" + body2, link: issue.href };
+  }
+  function reportPanel({ t: t2, icon: icon2, mode: mode2, lang, error, host }) {
+    const selected = suggestedKind(error), context = diagnostic(mode2, lang, error);
+    const form = document.createElement("form");
+    form.id = "reportForm";
+    form.autocomplete = "off";
+    form.noValidate = true;
+    form.innerHTML = '<div class="reportContext">' + icon2("MessageSquareWarning") + '<span id="reportContext"></span></div><label class="reportField">' + t2("bugType") + '<select name="kind" required><option value="">' + t2("bugPick") + "</option>" + kinds.map((k2) => '<option value="' + k2 + '"' + (k2 === selected ? " selected" : "") + ">" + t2(k2) + "</option>").join("") + '</select></label><label class="reportField">' + t2("bugDetails") + '<textarea name="description" dir="auto" maxlength="420" rows="3" placeholder="' + t2("bugDescribe") + '"></textarea></label>' + (host ? '<label class="includeSite"><input type="checkbox" name="includeHost" role="switch"><span>' + t2("bugDomain") + ' <bdi id="reportDomain" dir="ltr"></bdi></span></label>' : "") + '<div class="reportInfo">' + icon2("CircleHelp") + "<p>" + t2("bugInfo") + '</p></div><div class="reportActions"><button type="button" class="primary" id="copyReport">' + icon2("Copy") + t2("bugCopy") + '</button><button type="button" class="secondary" id="issueDraft">' + t2("bugGithub") + icon2("ExternalLink") + '</button></div><div id="reportMessage" role="status" hidden></div><textarea id="manualCopy" aria-label="' + t2("bugCopy") + '" readonly rows="5" hidden></textarea>';
+    const field = (name) => form.elements.namedItem(name);
+    form.querySelector("#reportContext").textContent = context;
+    if (host) form.querySelector("#reportDomain").textContent = host;
+    const status = form.querySelector("#reportMessage"), fallback = form.querySelector("#manualCopy");
+    function inform(key, bad = false) {
+      status.textContent = t2(key);
+      status.hidden = false;
+      status.classList.toggle("bad", bad);
+      if (form.isConnected) status.scrollIntoView({ block: "nearest" });
+    }
+    form.addEventListener("input", () => {
+      status.hidden = true;
+      fallback.hidden = true;
+    });
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+    });
+    async function prepare(github) {
+      const item = buildReport({
+        kind: field("kind").value,
+        description: field("description").value,
+        host,
+        includeHost: !!field("includeHost")?.checked,
+        context
+      }, t2);
+      fallback.hidden = true;
+      if (item.invalid) {
+        field(item.invalid === "bugPick" ? "kind" : "description").focus();
+        inform(item.invalid, true);
+        return;
+      }
+      if (github) {
+        const anchor = document.createElement("a");
+        anchor.href = item.link;
+        anchor.target = "_blank";
+        anchor.rel = "noopener noreferrer";
+        anchor.click();
+        status.hidden = true;
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(item.copy);
+        inform("bugCopied");
+      } catch {
+        if (!form.isConnected) return;
+        fallback.value = item.copy;
+        fallback.hidden = false;
+        fallback.focus();
+        fallback.select();
+        if (document.execCommand?.("copy")) {
+          fallback.hidden = true;
+          inform("bugCopied");
+        } else {
+          inform("bugManual");
+          fallback.scrollIntoView({ block: "nearest" });
+        }
+      }
+    }
+    form.querySelector("#copyReport").onclick = () => prepare(false);
+    form.querySelector("#issueDraft").onclick = () => prepare(true);
+    return form;
+  }
 
   // client/main.js
   var $2 = (s) => document.querySelector(s);
@@ -1896,6 +2161,14 @@ Please report this to https://github.com/markedjs/marked.`, e) {
   var recent = [];
   var cache = new PageCache();
   var lastPage = null;
+  var diagnosis = null;
+  var changeLayout = null;
+  var simple = false;
+  var frameTimer;
+  var slowTimer;
+  var mediaTimer;
+  var directView = () => !!current && (!!youtubeRoute(current) || directSearch(current));
+  var viewMode = () => !current ? "home" : directView() ? "direct" : prefs.mode;
   function toast(msg) {
     const node = $2("#toast");
     node.textContent = msg;
@@ -1932,7 +2205,8 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     navUI();
   }
   function navUI() {
-    $2("#viewer .provider").textContent = current && youtubeRoute(current) ? t("ytDirectLabel") : prefs.mode === "reader" ? "Jina Reader" : "cors.dev";
+    $2("#viewer .provider").textContent = directView() ? t("ytDirectLabel") : prefs.mode === "reader" ? "Jina Reader" : "cors.dev";
+    if (changeLayout) layoutTools();
     $2("#viewer [data-action=back]").disabled = index < 1;
     $2("#viewer [data-action=forward]").disabled = index >= sequence.length - 1;
     const saved = current && pins().some((p) => p.url === current.href);
@@ -1961,7 +2235,12 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     dialog = k2;
     $2("#panelTitle").textContent = t(k2);
     let html = "";
-    if (k2 === "language") {
+    if (k2 === "report") {
+      body.replaceChildren(reportPanel({ t, icon, mode: viewMode(), lang: prefs.lang, error: diagnosis, host: current?.hostname }));
+      if (!panel.open) panel.showModal();
+      panel.scrollTop = 0;
+      return;
+    } else if (k2 === "language") {
       html = '<div class="options">' + Object.entries(languages).map(([id, name]) => '<button class="card ' + (prefs.lang === id ? "chosen" : "") + '" data-action="lang" data-id="' + id + '" lang="' + id + '">' + name + (prefs.lang === id ? icon("Check") : "") + "</button>").join("") + "</div>";
     } else if (k2 === "directory") {
       html = intro("outside") + '<div style="margin-top:8px;color:#ffb68e;font-size:.9rem;line-height:1.55">' + t("warning") + '</div><div class="section">' + directory.map(([name, href], i) => ({ name, href: i === 0 && prefs.lang === "ja" ? "https://hide.me/ja/proxy" : href, i, star: prefs.stars.includes(i) })).sort((a, b2) => Number(b2.star) - Number(a.star)).map(({ name, href, i, star }) => '<div class="row"><a class="detail" href="' + href + '" target="_blank" rel="noopener noreferrer"><strong>' + name + "</strong><small>" + new URL(href).hostname.replace(/^www\./, "") + "</small></a>" + ctrl("favorite", i, "Star", "favorite", star) + "</div>").join("") + "</div>";
@@ -1969,6 +2248,7 @@ Please report this to https://github.com/markedjs/marked.`, e) {
       html = "<p>" + t("instructions") + "</p><h3>" + t("mode") + "</h3><p>" + t("pageInfo") + " " + t("readerInfo") + '</p><p style="margin-top:10px">' + t("limitations") + "</p><h3>" + t("privacy") + "</h3><p>" + t("privacyInfo") + " " + t("warning") + "</p><h3>YouTube</h3><p>" + t("ytDirect") + '</p><p class="minor" style="margin-top:10px">' + t("session") + '</p><div class="buttonLine">' + action("directory", "directory") + action("settings", "settings") + "</div>";
     } else if (k2 === "settings") {
       html = '<button class="row" data-action="language"><strong>' + t("language") + '</strong><span class="inline">' + languages[prefs.lang] + icon("ChevronDown") + '</span></button><button class="row" data-action="mode"><strong>' + t("mode") + '</strong><span class="inline">' + t(prefs.mode) + icon("ChevronDown") + "</span></button>" + toggle("images", "lite") + toggle("dark") + '<div class="row"><strong>' + t("size") + '</strong><div class="choice">' + ctrl("smaller", 0, "Minus", "−") + '<span id="fs">' + prefs.size + "</span>" + ctrl("larger", 0, "Plus", "+") + '</div></div><button class="row" data-action="shortcuts"><strong>' + t("shortcuts") + "</strong>" + icon("Pencil") + '</button><button class="row" data-action="history"><strong>' + t("history") + "</strong>" + icon("History") + '</button><div class="section">' + intro("session") + "</div>" + action("about", "about", "textLink");
+      html += '<button class="row" data-action="report">' + t("report") + icon("MessageSquareWarning") + "</button>";
     } else if (k2 === "mode") {
       html = '<div class="modeCards">' + ["page", "reader"].map((m2) => '<button class="card ' + (m2 === prefs.mode ? "chosen" : "") + '" data-action="choose" data-id="' + m2 + '">' + icon(m2 === "page" ? "PanelsTopLeft" : "BookOpen") + "<span>" + t(m2) + "<small>" + t(m2 + "Info") + "</small></span>" + (m2 === prefs.mode ? icon("Check") : "") + "</button>").join("") + "</div>" + intro("privacyInfo") + '<div class="section">' + intro("warning") + "</div>";
     } else if (k2 === "history") {
@@ -2056,6 +2336,7 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     target.classList.add("loaded");
   }
   function youtubePage(route, loadPlayer = false) {
+    diagnosis = null;
     const video = !!route.embed;
     const name = video ? t(route.id ? "ytVideo" : "ytList") : "YouTube";
     document.title = name + " · Vela";
@@ -2103,6 +2384,15 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     controller?.abort();
     controller = null;
     $2(".line").hidden = true;
+    clearTimeout(frameTimer);
+    clearTimeout(slowTimer);
+    clearTimeout(mediaTimer);
+    changeLayout = null;
+    simple = false;
+    diagnosis = null;
+    $2("#viewNote").hidden = true;
+    $2("#viewNote").replaceChildren();
+    $2(".viewerFoot [data-action=simplify]").hidden = true;
   }
   function toHome() {
     stop();
@@ -2137,7 +2427,7 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     prefs.mode = m2;
     persist();
     render();
-    if (current && changed && !youtubeRoute(current)) visitPage(current);
+    if (current && changed && !directView()) visitPage(current);
   }
   function scrollToHash(doc, u3) {
     if (!u3.hash) return;
@@ -2148,6 +2438,64 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     }
     const node = doc.getElementById(id);
     if (node) node.scrollIntoView({ block: "start" });
+  }
+  function openDirect(u3) {
+    return '<a class="inline directLink" href="' + esc(u3.href) + '" rel="noopener noreferrer" target="_blank">' + t("openDirect") + icon("ExternalLink") + "</a>";
+  }
+  function googleHome(u3) {
+    diagnosis = null;
+    document.title = "Google · Vela";
+    lastPage = { title: "Google" };
+    remember("Google", u3.href);
+    $2(".line").hidden = true;
+    $2("#viewer .engine").hidden = true;
+    $2("#notice").innerHTML = icon("Search") + "<h2>Google</h2><p>" + t("googleDirect") + '</p><form id="googleForm"><input type="text" dir="auto" autocomplete="off" enterkeyhint="search" required maxlength="500" aria-label="' + t("googlePrompt") + '" placeholder="' + t("googlePrompt") + '"><button class="primary">' + t("ytSearch") + icon("ExternalLink") + '</button></form><div id="searchResult">' + openDirect(u3) + "</div>";
+  }
+  function submitSearch() {
+    const input = $2("#googleForm input");
+    if (!input.value.trim()) {
+      input.focus();
+      return;
+    }
+    const a = document.createElement("a");
+    a.href = searchLink(input.value);
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.className = "inline directLink";
+    a.textContent = t("ytResults");
+    $2("#searchResult").replaceChildren(a);
+    a.click();
+  }
+  function layoutTools() {
+    const btn = $2(".viewerFoot [data-action=simplify]"), note = $2("#viewNote");
+    btn.hidden = !changeLayout;
+    btn.setAttribute("aria-pressed", String(simple));
+    title(btn, simple ? "restoreLayout" : "simplify");
+    const key = simple ? "simpleInfo" : appLimit(current) ? "partialInfo" : "";
+    note.hidden = !key;
+    note.replaceChildren();
+    if (key) note.innerHTML = "<span>" + t(key) + "</span>" + openDirect(current) + ctrl("hideNote", 0, "X", "close");
+  }
+  function setSimple(on) {
+    changeLayout(on);
+    simple = on;
+    diagnosis = simple ? { code: "simplified" } : appLimit(current) ? { code: "partial" } : null;
+    layoutTools();
+  }
+  function checkDisplay(doc, u3, data, stamp) {
+    if (stamp !== visit || frame.hidden || !doc.body) return;
+    if (prefs.mode === "page") changeLayout = layoutSwitch(doc, simpleCSS);
+    const limit = appLimit(u3);
+    if (limit) diagnosis = { code: "partial" };
+    if (changeLayout && (limit === "simplified" || !data.imageOnly && blankView(doc))) setSimple(true);
+    else layoutTools();
+    if (!data.imageOnly && doc.body.innerText.trim() === "" && !doc.querySelector("img[data-image]")) {
+      showFailure({ code: "noText" });
+      return;
+    }
+    remember(data.title, u3.href);
+    document.title = data.title + " · Vela";
+    scrollToHash(doc, u3);
   }
   function mount(data, u3, stamp, begin, saved) {
     if (stamp !== visit) return;
@@ -2182,29 +2530,57 @@ Please report this to https://github.com/markedjs/marked.`, e) {
       }, true);
       doc.addEventListener("auxclick", (e) => e.preventDefault());
       doc.addEventListener("keydown", keys);
+      clearTimeout(frameTimer);
+      clearTimeout(slowTimer);
+      diagnosis = null;
       mountFrame.hidden = false;
       $2("#notice").hidden = true;
       $2(".line").hidden = true;
-      for (const im of doc.querySelectorAll("img[data-image]")) {
+      const images = doc.querySelectorAll("img[data-image]");
+      let remaining = images.length, loaded = false;
+      if (data.imageOnly) mediaTimer = setTimeout(() => {
+        if (stamp === visit && !loaded) showFailure({ code: "timeout" });
+      }, 12e3);
+      for (const im of images) {
+        if (data.imageOnly) im.addEventListener("load", () => {
+          if (stamp !== visit) return;
+          loaded = true;
+          clearTimeout(mediaTimer);
+        }, { once: true });
         im.addEventListener("error", () => {
           im.hidden = true;
+          if (--remaining === 0 && data.imageOnly && !loaded && stamp === visit && !frame.hidden) showFailure({ code: "noText" });
         }, { once: true });
         im.src = im.dataset.image;
       }
-      remember(data.title, u3.href);
-      document.title = data.title + " · Vela";
       $2("#time").textContent = saved ? "" : ((performance.now() - begin) / 1e3).toFixed(1) + " s";
-      requestAnimationFrame(() => scrollToHash(doc, u3));
+      requestAnimationFrame(() => checkDisplay(doc, u3, data, stamp));
     };
+    frameTimer = setTimeout(() => {
+      if (stamp === visit) showFailure({ code: "timeout" });
+    }, 12e3);
     mountFrame.srcdoc = data.content;
     frame.replaceWith(mountFrame);
     frame = mountFrame;
   }
   function showFailure(err) {
+    clearTimeout(frameTimer);
+    clearTimeout(slowTimer);
+    clearTimeout(mediaTimer);
+    frame.onload = null;
     frame.hidden = true;
     $2(".line").hidden = true;
-    $2("#notice").innerHTML = icon("CircleAlert") + "<h2>" + t("failed") + "</h2><p>" + t(["limit", "blocked", "missing", "format", "noText"].includes(err.code) ? err.code : "network") + (err.status ? " (HTTP " + Number(err.status) + ")" : "") + '</p><div class="buttonLine">' + action("other", "other", "primary") + action("reload", "retry") + "</div>" + action("directory", "directory", "textLink");
+    $2("#viewNote").hidden = true;
+    changeLayout = null;
+    simple = false;
+    $2(".viewerFoot [data-action=simplify]").hidden = true;
+    const code = ["timeout", "limit", "blocked", "missing", "format", "noText"].includes(err.code) ? err.code : "network";
+    diagnosis = { code, status: Number(err.status) || 0 };
+    $2("#time").textContent = "";
+    document.title = t("failed") + " · Vela";
+    $2("#notice").innerHTML = icon("CircleAlert") + "<h2>" + t("failed") + "</h2><p>" + t(code) + (diagnosis.status ? " (HTTP " + diagnosis.status + ")" : "") + '</p><div class="buttonLine">' + action("other", prefs.mode === "page" ? "tryReader" : "tryWeb", "primary") + action("reload", "retry") + '</div><div class="recoveryLinks">' + openDirect(current) + '<button data-action="report">' + icon("MessageSquareWarning") + t("report") + "</button></div>";
     $2("#notice").hidden = false;
+    $2("#viewBody").scrollTop = 0;
   }
   async function visitPage(u3, force = false, loadPlayer = false) {
     stop();
@@ -2212,6 +2588,9 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     const ctr = controller, stamp = visit, opt = { mode: prefs.mode, images: prefs.images }, begin = performance.now();
     current = u3;
     lastPage = null;
+    diagnosis = { code: "loading" };
+    document.title = u3.hostname + " · Vela";
+    $2("#viewBody").scrollTop = 0;
     $2("#viewer").hidden = false;
     $2("#home").hidden = true;
     $2("#notice").hidden = false;
@@ -2230,6 +2609,15 @@ Please report this to https://github.com/markedjs/marked.`, e) {
       youtubePage(yt, loadPlayer);
       return;
     }
+    if (directSearch(u3)) {
+      googleHome(u3);
+      return;
+    }
+    slowTimer = setTimeout(() => {
+      if (stamp !== visit || diagnosis?.code !== "loading") return;
+      $2("#notice h2").textContent = t("stillLoading");
+      $2("#notice").insertAdjacentHTML("beforeend", '<div class="recoveryLinks">' + action("other", prefs.mode === "page" ? "tryReader" : "tryWeb", "textLink") + action("report", "report", "textLink") + "</div>");
+    }, 8500);
     const key = opt.mode + ":" + opt.images + ":" + u3.href.split("#")[0];
     if (force) cache.remove(key);
     const prev = cache.get(key);
@@ -2246,7 +2634,7 @@ Please report this to https://github.com/markedjs/marked.`, e) {
       cache.add(key, data);
       mount(data, u3, stamp, begin, false);
     } catch (e) {
-      if (stamp === visit) showFailure(e);
+      if (stamp === visit) showFailure(ctr.signal.aborted ? { code: "timeout" } : e);
     } finally {
       clearTimeout(timeout);
     }
@@ -2267,7 +2655,12 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     const b2 = panel.getBoundingClientRect();
     if (e.target === panel && (e.clientX < b2.left || e.clientX > b2.right || e.clientY < b2.top || e.clientY > b2.bottom)) panel.close();
   });
-  panel.addEventListener("close", () => dialog = "");
+  panel.addEventListener("close", () => {
+    if (!panel.open) {
+      dialog = "";
+      body.replaceChildren();
+    }
+  });
   document.addEventListener("keydown", keys);
   document.addEventListener("change", (e) => {
     const k2 = e.target.dataset.toggle;
@@ -2275,11 +2668,15 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     prefs[k2] = e.target.checked;
     persist();
     theme();
-    if (k2 === "images" && current && !youtubeRoute(current)) visitPage(current);
+    if (k2 === "images" && current && !directView()) visitPage(current);
   });
   document.addEventListener("submit", (e) => {
     e.preventDefault();
     const f = e.target;
+    if (f.id === "googleForm") {
+      submitSearch();
+      return;
+    }
     if (f.id === "ytForm") {
       onYTSubmit();
       return;
@@ -2308,10 +2705,16 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     const el = e.target.closest("[data-action]");
     if (!el || el.disabled) return;
     const k2 = el.dataset.action, id = el.dataset.id, i = Number(id);
-    if (["language", "settings", "directory", "about", "mode", "history", "shortcuts", "new"].includes(k2)) return renderPanel(k2);
+    if (["language", "settings", "directory", "about", "mode", "history", "shortcuts", "new", "report"].includes(k2)) return renderPanel(k2);
     switch (k2) {
       case "playYT":
         showYTPlayer(youtubeRoute(current));
+        break;
+      case "simplify":
+        if (changeLayout) setSimple(!simple);
+        break;
+      case "hideNote":
+        $2("#viewNote").hidden = true;
         break;
       case "close":
         panel.close();
