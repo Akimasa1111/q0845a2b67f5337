@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Vela is a multilingual web proxy for public pages. View a site, read an article, or keep your favorite links close.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'sha256-kiG9DVe1N1aSBsBEc8U3KntZ9O4NYH0pshAI+QZJeic='; style-src 'unsafe-inline'; img-src data: https://proxy.cors.dev; connect-src https://proxy.cors.dev https://r.jina.ai; frame-src 'self' about:; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'sha256-FHZlbTgsjVWKup9XmAZ7L3JprjxXckXZe0457zDvrRw='; style-src 'unsafe-inline'; img-src data: https://proxy.cors.dev; connect-src https://proxy.cors.dev https://r.jina.ai; frame-src 'self' about: https://www.youtube-nocookie.com/embed/; object-src 'none'; form-action 'none'">
 <title>Vela · Web Proxy</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2052%2048%22%20width%3D%2248%22%20height%3D%2244%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22pl%22%20x1%3D%228%22%20x2%3D%2240%22%20y1%3D%225%22%20y2%3D%2243%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%23ffcd8b%22%2F%3E%3Cstop%20offset%3D%22.49%22%20stop-color%3D%22%23ff8559%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fb5339%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2224%22%20r%3D%2217%22%20fill%3D%22url(%23pl)%22%2F%3E%3Cpath%20d%3D%22M8%2026C-6%2043%2019%2035%2034%2026%2041%2022%2045%2018%2046%2014%22%20stroke%3D%22%230b0d19%22%20stroke-width%3D%224.5%22%2F%3E%3Cpath%20d%3D%22M10%2023C-11%2045%2022%2034%2039%2022%2052%2013%2052%208%2040%2012%22%20stroke%3D%22%23ff9465%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M13%2028C23%2024%2030%2019%2037%2013L30%2028L26%2024L13%2028Z%22%20fill%3D%22%23fff1e5%22%20opacity%3D%22.95%22%2F%3E%3C%2Fsvg%3E">
 <style>*{box-sizing:border-box}
@@ -127,6 +127,44 @@ input[type=checkbox]:checked{background:#f48a5a}input[type=checkbox]:checked::af
 @media(max-width:360px){.urlIcon,.clear,.tools .down{display:none}footer button{font-size:.8rem}.via{font-size:.74rem}.count{display:none}.viewerTools button{width:34px}.go{min-width:64px;padding-inline:10px}}
 @media(max-height:580px) and (orientation:landscape){.center{padding:10px 0 45px;width:min(90%,660px)}.top{padding-block:8px}h1{font-size:2.6rem}.subtitle{margin:5px 0 14px;font-size:.95rem}.bar{min-height:54px;padding:4px 6px 4px 15px;border-radius:17px}.go{min-height:44px;border-radius:13px}.disc{height:40px;width:40px}.disc svg{width:24px;height:24px}#shortcuts{gap:12px;margin-top:18px;max-width:100%}.shortcut{min-height:52px}.mobileRow{margin:0}footer{padding-block:5px}.via{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#youtube{display:flex;flex:1;align-items:center;justify-content:center;padding:32px 20px;min-width:0;background:radial-gradient(ellipse at 48% 28%,#292337 0%,#151726 42%,#0c0e19 100%)}
+.ytWrap{width:min(100%,670px);margin:auto;text-align:center}
+.ytHeading,.ytActions,.ytNote,#ytForm,.ytPre{display:flex;justify-content:center;align-items:center}
+.ytHeading{gap:13px}.ytHeading h2{font-size:2.1rem;line-height:1.2;letter-spacing:-.05em;font-weight:680}
+.ytLead{max-width:520px;margin:16px auto 26px;color:#d5d6e4;line-height:1.6;font-size:1.035rem}
+#ytForm{width:100%;gap:12px;padding:8px 8px 8px 20px;border-radius:19px;border:1px solid #ffffff39;background:#ffffff0c;box-shadow:0 15px 40px #0909192b;margin:0 auto}
+#ytForm:focus-within{border-color:#ffae8bbf;box-shadow:0 0 0 4px #fed2b413}
+#ytForm input{width:100%;min-width:0;flex:1;outline:none;font-size:1.025rem;height:44px}
+#ytForm input::placeholder{color:#c3c3d3;opacity:1}
+#ytForm .primary{padding-inline:20px;white-space:nowrap;flex-shrink:0}
+#ytForm>.ic{color:#ddddeb}
+#ytHint{color:#ffc6ab;margin:12px auto;font-size:.95rem}
+.ytActions{margin:22px auto;gap:12px;flex-wrap:wrap}
+.ytActions a{font-size:1rem}
+.ytActions a:hover,.ytActions a:focus-visible{background:#ffffff19}
+.ytNote{gap:9px;font-size:.88rem;line-height:1.5;color:#c3c6da;max-width:560px;margin:30px auto 0}
+.ytNote .ic{width:17px;height:17px;flex:none}
+#youtube.ytDetail{padding-block:18px}
+.ytDetail .ytHeading{margin:0 auto 14px;gap:8px}
+.ytDetail .ytHeading h2{font-size:1.38rem}.ytDetail .ytHeading svg{width:31px;height:23px}
+#ytMedia{overflow:hidden;border:1px solid #ffffff26;border-radius:16px;background:linear-gradient(135deg,#141523,#242333);margin:auto}
+#ytMedia.loaded{background:#000;border:0;border-radius:0}
+#ytPlayer{border:0;margin:0;display:block;width:100%;aspect-ratio:16/9;min-height:200px}
+.ytPre{flex-direction:column;gap:12px;padding:32px 10px}
+.ytPre h3{font-size:1.26rem}
+.ytPre span{font-size:.95rem;letter-spacing:.02em;overflow-wrap:anywhere;color:var(--muted)}.ytPre button{margin-top:12px}
+.ytDetail .ytActions,.ytDetail .ytNote{margin:16px auto}
+#ytStatus{font-size:.91rem;line-height:1.5;color:#cdcede;margin:12px auto 0}
+@media(max-width:600px){
+ #youtube{padding:22px 14px}
+ .ytHeading h2{font-size:1.7rem}.ytHeading svg{width:43px}
+ .ytLead{font-size:1rem;max-width:350px}
+ #ytForm{display:grid;grid-template-columns:1fr;padding:8px;gap:4px}
+ #ytForm input{padding:0 8px;font-size:1rem}
+ #ytForm>.ic{display:none}
+ .ytNote{font-size:.88rem;align-items:flex-start;text-align:left}
+}
+
 </style>
 </head>
 <body>
@@ -175,6 +213,7 @@ input[type=checkbox]:checked{background:#f48a5a}input[type=checkbox]:checked::af
   </div>
   <div class="line" hidden></div>
   <div id="viewBody">
+    <section id="youtube" hidden></section>
     <div id="notice" role="status"></div>
     <iframe hidden id="document" title="Page" sandbox="allow-same-origin" referrerpolicy="no-referrer"></iframe>
   </div>
@@ -188,9 +227,83 @@ input[type=checkbox]:checked{background:#f48a5a}input[type=checkbox]:checked::af
 <noscript>Enable JavaScript to use Vela.</noscript>
 <script>"use strict";
 (() => {
+  // client/youtube.js
+  var standard = /^(?:(?:www|m|music)\.)?youtube\.com$/;
+  var privacy = /^(?:www\.)?youtube-nocookie\.com$/;
+  var short = /^(?:www\.)?youtu\.be$/;
+  var regional = /^(?:(?:www|m)\.)?youtube\.(?:co\.jp|jp)$/;
+  var idPattern = /^[\w-]{11}$/;
+  function offset(input) {
+    const tok = String(input || "").toLowerCase().match(/^(?:(\d{1,3})h)?(?:(\d{1,4})m)?(?:(\d{1,6})s?)?$/);
+    if (!tok) return 0;
+    return Math.min(604800, 3600 * Number(tok[1] || 0) + 60 * Number(tok[2] || 0) + Number(tok[3] || 0));
+  }
+  function youtubeRoute(u3) {
+    if (!u3 || !["https:", "http:"].includes(u3.protocol) || u3.username || u3.password || u3.port) return;
+    const host = u3.hostname;
+    if (![standard, privacy, short, regional].some((rx) => rx.test(host))) return;
+    const path = u3.pathname.split("/").filter(Boolean);
+    const q2 = u3.searchParams;
+    const raw = short.test(host) ? path[0] : path[0] === "watch" ? q2.get("v") : ["live", "embed", "shorts", "v"].includes(path[0]) ? path[1] : null;
+    const id = raw && idPattern.test(raw) && raw !== "videoseries" ? raw : "";
+    const playlist = (path[0] === "playlist" || path[1] === "videoseries" || id) && /^(?:PL|UU|OLAK5uy_|RD)[\w-]{8,96}$/.test(q2.get("list") || "") ? q2.get("list") : "";
+    const start = offset(q2.get("start") || q2.get("t") || u3.hash.match(/^#t=(.+)$/)?.[1]);
+    const query = path[0] === "results" ? (q2.get("search_query") || "").trim().slice(0, 220) : "";
+    const official = new URL("https://www.youtube.com/");
+    let embed = null;
+    if (id || playlist) {
+      official.pathname = id ? "/watch" : "/playlist";
+      embed = new URL("https://www.youtube-nocookie.com/embed/" + (id || "videoseries"));
+      embed.searchParams.set("playsinline", "1");
+      if (id) official.searchParams.set("v", id);
+      if (playlist) {
+        official.searchParams.set("list", playlist);
+        embed.searchParams.set("list", playlist);
+      }
+      if (start && id) {
+        official.searchParams.set("t", start + "s");
+        embed.searchParams.set("start", String(start));
+      }
+    } else if (query) {
+      official.pathname = "/results";
+      official.searchParams.set("search_query", query);
+    } else if (standard.test(host) && /^\/(?:@[\w.-]+|(?:channel|c|user)\/[\w.-]+)(?:\/(?:videos|streams|shorts|playlists|featured))?\/?$/.test(u3.pathname)) {
+      official.pathname = u3.pathname;
+    }
+    return { url: official.href, embed: embed?.href || "", id, playlist, query };
+  }
+  function youtubeInput(raw, parse) {
+    const s = raw.trim();
+    if (!s) return { type: "empty" };
+    const url = parse(s);
+    if (url) {
+      const route = youtubeRoute(url);
+      if (route?.embed) return { type: "embed", url: route.url };
+      if (route) return { type: "open", url: route.url };
+      return { type: "invalid" };
+    }
+    if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)|(?:^|\s)(?:https?:\/\/)?\S+\.\S+\/\S*/i.test(s)) return { type: "invalid" };
+    const search = new URL("https://www.youtube.com/results");
+    search.searchParams.set("search_query", s.slice(0, 220));
+    return { type: "search", url: search.href };
+  }
+
   // client/languages.js
   var languages = { en: "English", ja: "日本語", es: "Español", ko: "한국어", zh: "简体中文", fr: "Français", de: "Deutsch", pt: "Português" };
   var rows = `
+ytSearch|Search|検索|Buscar|검색|搜索|Rechercher|Suchen|Buscar
+ytPrompt|Search YouTube or paste a video link|YouTubeを検索、または動画URLを貼り付け|Busca en YouTube o pega un enlace|YouTube 검색 또는 동영상 링크 붙여넣기|搜索 YouTube 或粘贴视频链接|Recherche ou lien vidéo YouTube|YouTube-Suche oder Videolink|Pesquise ou cole um link de vídeo
+ytGuide|Paste a video link to watch here. Search opens YouTube in a new tab.|動画のURLを貼るとここで再生できます。検索結果はYouTubeの別タブで開きます。|Pega un enlace para ver el vídeo aquí. La búsqueda abre YouTube en otra pestaña.|동영상 링크를 붙여 넣어 여기서 시청하세요. 검색 결과는 새 탭에서 열립니다.|粘贴视频链接即可在此播放。搜索结果将在新的 YouTube 标签页中打开。|Collez un lien pour lire la vidéo ici. La recherche ouvre YouTube dans un autre onglet.|Videolink hier einfügen und ansehen. Die Suche öffnet YouTube in einem neuen Tab.|Cole um link para assistir aqui. A pesquisa abre o YouTube em outra aba.
+ytShow|Load player|プレーヤーを開く|Abrir reproductor|플레이어 열기|打开播放器|Charger le lecteur|Player laden|Abrir player
+ytVisit|Open YouTube|YouTubeを開く|Abrir YouTube|YouTube 열기|打开 YouTube|Ouvrir YouTube|YouTube öffnen|Abrir YouTube
+ytOut|Watch on YouTube|YouTubeで見る|Ver en YouTube|YouTube에서 보기|在 YouTube 上观看|Voir sur YouTube|Auf YouTube ansehen|Ver no YouTube
+ytDirect|The player, links and searches connect directly to YouTube outside the proxy.|再生・リンク・検索はプロキシを通さず、YouTubeに直接接続します。|El reproductor, los enlaces y la búsqueda se conectan directamente a YouTube sin proxy.|재생, 링크 및 검색은 프록시를 거치지 않고 YouTube에 직접 연결됩니다.|播放器、链接和搜索将直接连接到 YouTube，不经过代理。|Le lecteur, les liens et la recherche se connectent directement à YouTube, sans proxy.|Player, Links und Suche verbinden sich direkt mit YouTube, ohne Proxy.|Player, links e pesquisa acessam o YouTube diretamente, sem proxy.
+ytUnsupported|Some videos can only play on YouTube. If access is restricted here, playback may be unavailable.|埋め込み不可の動画はYouTubeで開いてください。端末や回線の制限によっては再生できません。|Algunos vídeos solo se reproducen en YouTube. Las restricciones pueden impedir el acceso.|일부 영상은 YouTube에서만 재생됩니다. 접속이 제한되면 재생이 불가능할 수 있습니다.|有些视频只能在 YouTube 上播放。访问受限时可能无法播放。|Certaines vidéos sont réservées à YouTube. Des restrictions peuvent bloquer la lecture.|Manche Videos laufen nur auf YouTube. Bei Zugriffsbeschränkungen ist die Wiedergabe eventuell nicht möglich.|Alguns vídeos só funcionam no YouTube. Restrições podem impedir a reprodução.
+ytInvalid|Paste a YouTube video link or enter search terms.|YouTubeの動画URLか検索語を入力してください。|Pega un enlace de YouTube o escribe una búsqueda.|YouTube 동영상 링크나 검색어를 입력하세요.|请粘贴 YouTube 视频链接或输入搜索词。|Collez une URL YouTube ou saisissez votre recherche.|YouTube-Link oder Suchbegriff eingeben.|Cole um link do YouTube ou digite uma pesquisa.
+ytVideo|YouTube video|YouTube動画|Vídeo de YouTube|YouTube 동영상|YouTube 视频|Vidéo YouTube|YouTube-Video|Vídeo do YouTube
+ytList|YouTube playlist|YouTube再生リスト|Lista de YouTube|YouTube 재생목록|YouTube 播放列表|Playlist YouTube|YouTube-Playlist|Playlist do YouTube
+ytResults|Open search results|検索結果を開く|Abrir resultados|검색 결과 열기|打开搜索结果|Voir les résultats|Suchergebnisse öffnen|Abrir resultados
+ytDirectLabel|Direct|直接接続|Directo|직접 연결|直连|Direct|Direkt|Direto
 heading|Where to?|どこを開く？|¿Adónde vamos?|어디로 갈까요?|想去哪里？|Où aller ?|Wohin geht’s?|Aonde vamos?
 subtitle|Browse public websites through a web proxy.|プロキシ経由で公開ページを閲覧できます。|Visita sitios públicos a través de un proxy web.|웹 프록시로 공개 웹사이트를 둘러보세요.|通过网页代理浏览公开网站。|Consultez des sites publics via un proxy web.|Öffentliche Seiten über einen Webproxy öffnen.|Navegue por sites públicos com um proxy web.
 placeholder|Enter a website URL|サイトのURLを入力|Escribe una URL|웹사이트 주소 입력|输入网址|Saisir une URL|Webadresse eingeben|Digite uma URL
@@ -1539,10 +1652,10 @@ Please report this to https://github.com/markedjs/marked.`, e) {
       parts.push(value);
     }
     const data = new Uint8Array(bytes);
-    let offset = 0;
+    let offset2 = 0;
     for (const p of parts) {
-      data.set(p, offset);
-      offset += p.length;
+      data.set(p, offset2);
+      offset2 += p.length;
     }
     const enc = type.match(/charset\s*=\s*['"]?([a-zA-Z0-9_-]+)/i)?.[1] || new TextDecoder().decode(data.subarray(0, 2048)).match(/<meta[^>]+charset\s*=\s*["']?([a-z0-9_-]+)/i)?.[1];
     let text;
@@ -1819,6 +1932,7 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     navUI();
   }
   function navUI() {
+    $2("#viewer .provider").textContent = current && youtubeRoute(current) ? t("ytDirectLabel") : prefs.mode === "reader" ? "Jina Reader" : "cors.dev";
     $2("#viewer [data-action=back]").disabled = index < 1;
     $2("#viewer [data-action=forward]").disabled = index >= sequence.length - 1;
     const saved = current && pins().some((p) => p.url === current.href);
@@ -1852,7 +1966,7 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     } else if (k2 === "directory") {
       html = intro("outside") + '<div style="margin-top:8px;color:#ffb68e;font-size:.9rem;line-height:1.55">' + t("warning") + '</div><div class="section">' + directory.map(([name, href], i) => ({ name, href: i === 0 && prefs.lang === "ja" ? "https://hide.me/ja/proxy" : href, i, star: prefs.stars.includes(i) })).sort((a, b2) => Number(b2.star) - Number(a.star)).map(({ name, href, i, star }) => '<div class="row"><a class="detail" href="' + href + '" target="_blank" rel="noopener noreferrer"><strong>' + name + "</strong><small>" + new URL(href).hostname.replace(/^www\./, "") + "</small></a>" + ctrl("favorite", i, "Star", "favorite", star) + "</div>").join("") + "</div>";
     } else if (k2 === "about") {
-      html = "<p>" + t("instructions") + "</p><h3>" + t("mode") + "</h3><p>" + t("pageInfo") + " " + t("readerInfo") + '</p><p style="margin-top:10px">' + t("limitations") + "</p><h3>" + t("privacy") + "</h3><p>" + t("privacyInfo") + " " + t("warning") + '</p><p class="minor" style="margin-top:10px">' + t("session") + '</p><div class="buttonLine">' + action("directory", "directory") + action("settings", "settings") + "</div>";
+      html = "<p>" + t("instructions") + "</p><h3>" + t("mode") + "</h3><p>" + t("pageInfo") + " " + t("readerInfo") + '</p><p style="margin-top:10px">' + t("limitations") + "</p><h3>" + t("privacy") + "</h3><p>" + t("privacyInfo") + " " + t("warning") + "</p><h3>YouTube</h3><p>" + t("ytDirect") + '</p><p class="minor" style="margin-top:10px">' + t("session") + '</p><div class="buttonLine">' + action("directory", "directory") + action("settings", "settings") + "</div>";
     } else if (k2 === "settings") {
       html = '<button class="row" data-action="language"><strong>' + t("language") + '</strong><span class="inline">' + languages[prefs.lang] + icon("ChevronDown") + '</span></button><button class="row" data-action="mode"><strong>' + t("mode") + '</strong><span class="inline">' + t(prefs.mode) + icon("ChevronDown") + "</span></button>" + toggle("images", "lite") + toggle("dark") + '<div class="row"><strong>' + t("size") + '</strong><div class="choice">' + ctrl("smaller", 0, "Minus", "−") + '<span id="fs">' + prefs.size + "</span>" + ctrl("larger", 0, "Plus", "+") + '</div></div><button class="row" data-action="shortcuts"><strong>' + t("shortcuts") + "</strong>" + icon("Pencil") + '</button><button class="row" data-action="history"><strong>' + t("history") + "</strong>" + icon("History") + '</button><div class="section">' + intro("session") + "</div>" + action("about", "about", "textLink");
     } else if (k2 === "mode") {
@@ -1903,7 +2017,88 @@ Please report this to https://github.com/markedjs/marked.`, e) {
   function remember(title2, url) {
     recent = [{ title: title2, url }, ...recent.filter((p) => p.url !== url)].slice(0, 40);
   }
+  var ytPanel = $2("#youtube");
+  function resetYT() {
+    clearTimeout(playerTimer);
+    ytPanel.hidden = true;
+    ytPanel.replaceChildren();
+    $2("#viewer .engine").hidden = false;
+  }
+  var playerTimer = 0;
+  function ytButtonState() {
+    const input = $2("#ytQuery"), task = youtubeInput(input.value, asUrl);
+    $2("#ytSubmit").textContent = t(task.type === "embed" ? "ytShow" : task.type === "open" ? "ytVisit" : "ytSearch");
+    $2("#ytHint").hidden = true;
+  }
+  function showYTPlayer(route) {
+    if (!route?.embed || ytPanel.hidden || $2("#ytPlayer")) return;
+    const player = document.createElement("iframe");
+    player.id = "ytPlayer";
+    player.title = t(route.id ? "ytVideo" : "ytList");
+    player.allow = "encrypted-media; picture-in-picture; fullscreen; web-share";
+    player.allowFullscreen = true;
+    player.referrerPolicy = "strict-origin-when-cross-origin";
+    const info = $2("#ytStatus"), target = $2("#ytMedia");
+    info.textContent = t("loading");
+    info.hidden = false;
+    const finish = (key) => {
+      clearTimeout(playerTimer);
+      if (player === document.getElementById("ytPlayer")) {
+        info.textContent = t(key);
+        info.hidden = false;
+      }
+    };
+    player.addEventListener("load", () => finish("ytUnsupported"), { once: true });
+    player.addEventListener("error", () => finish("network"), { once: true });
+    playerTimer = setTimeout(() => finish("network"), 12e3);
+    player.src = route.embed;
+    target.replaceChildren(player);
+    target.classList.add("loaded");
+  }
+  function youtubePage(route, loadPlayer = false) {
+    const video = !!route.embed;
+    const name = video ? t(route.id ? "ytVideo" : "ytList") : "YouTube";
+    document.title = name + " · Vela";
+    lastPage = { title: name };
+    $2("#notice").hidden = true;
+    $2(".line").hidden = true;
+    $2("#viewer .engine").hidden = true;
+    $2("#viewer .provider").textContent = t("ytDirectLabel");
+    $2("#viewBody").scrollTop = 0;
+    const mark = '<svg width="50" height="36" aria-hidden="true" viewBox="0 0 50 36"><rect x="1" y="1" width="48" height="34" fill="#ff0033" rx="9"/><path fill="white" d="M21 11L34 18 21 25Z"/></svg>';
+    const form = '<form id="ytForm" novalidate>' + icon("Search") + '<input id="ytQuery" type="text" dir="auto" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="2048" enterkeyhint="search" aria-label="' + t("ytPrompt") + '" placeholder="' + t("ytPrompt") + '" value="' + esc(route.query) + '"><button class="primary" id="ytSubmit">' + t("ytSearch") + '</button></form><div id="ytHint" hidden role="alert"></div>';
+    const btn = '<a class="secondary inline" href="' + esc(route.url) + '" target="_blank" rel="noopener noreferrer">' + t(video ? "ytOut" : route.query ? "ytResults" : "ytVisit") + "</a>";
+    ytPanel.className = video ? "ytDetail" : "ytStart";
+    ytPanel.innerHTML = '<div class="ytWrap"><div class="ytHeading">' + mark + "<h2>YouTube</h2></div>" + (video ? '<div id="ytMedia"><div class="ytPre"><h3>' + esc(name) + '</h3><span dir="ltr">' + esc(route.id || route.playlist) + "</span>" + action("playYT", "ytShow", "primary") + '</div></div><p id="ytStatus" role="status" hidden></p><div class="ytActions">' + btn + "</div>" + form : '<p class="ytLead">' + t("ytGuide") + "</p>" + form + '<div class="ytActions">' + btn + "</div>") + '<div class="ytNote">' + icon("Globe2") + "<span>" + t("ytDirect") + "</span></div></div>";
+    ytPanel.hidden = false;
+    $2("#ytQuery").addEventListener("input", ytButtonState);
+    remember(name, current.href);
+    if (video && loadPlayer) showYTPlayer(route);
+  }
+  function onYTSubmit() {
+    const box = $2("#ytQuery"), job = youtubeInput(box.value, asUrl);
+    if (job.type === "empty" || job.type === "invalid") {
+      const msg = $2("#ytHint");
+      msg.textContent = t("ytInvalid");
+      msg.hidden = false;
+      box.focus();
+      return;
+    }
+    if (job.type === "embed") {
+      newURL(job.url, false, true);
+      return;
+    }
+    const link = document.createElement("a");
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.href = job.url;
+    link.className = "secondary inline";
+    link.textContent = t(job.type === "search" ? "ytResults" : "ytVisit");
+    $2(".ytActions").replaceChildren(link);
+    link.click();
+  }
   function stop() {
+    resetYT();
     visit++;
     controller?.abort();
     controller = null;
@@ -1922,8 +2117,8 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     document.title = "Vela · Web Proxy";
     window.scrollTo(0, 0);
   }
-  function newURL(s, replace = false) {
-    const u3 = asUrl(s);
+  function newURL(s, replace = false, loadPlayer = false) {
+    const u3 = asUrl(/^(youtube|yt)$/i.test(s.trim()) ? "https://www.youtube.com/" : s);
     if (!u3) return locError();
     if (!replace) {
       if (!current) {
@@ -1935,14 +2130,14 @@ Please report this to https://github.com/markedjs/marked.`, e) {
       sequence = sequence.slice(-55);
       index = sequence.length - 1;
     }
-    visitPage(u3);
+    visitPage(u3, false, loadPlayer);
   }
   function mode(m2) {
     const changed = prefs.mode !== m2;
     prefs.mode = m2;
     persist();
     render();
-    if (current && changed) visitPage(current);
+    if (current && changed && !youtubeRoute(current)) visitPage(current);
   }
   function scrollToHash(doc, u3) {
     if (!u3.hash) return;
@@ -2011,7 +2206,7 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     $2("#notice").innerHTML = icon("CircleAlert") + "<h2>" + t("failed") + "</h2><p>" + t(["limit", "blocked", "missing", "format", "noText"].includes(err.code) ? err.code : "network") + (err.status ? " (HTTP " + Number(err.status) + ")" : "") + '</p><div class="buttonLine">' + action("other", "other", "primary") + action("reload", "retry") + "</div>" + action("directory", "directory", "textLink");
     $2("#notice").hidden = false;
   }
-  async function visitPage(u3, force = false) {
+  async function visitPage(u3, force = false, loadPlayer = false) {
     stop();
     controller = new AbortController();
     const ctr = controller, stamp = visit, opt = { mode: prefs.mode, images: prefs.images }, begin = performance.now();
@@ -2030,6 +2225,11 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     $2(".line").hidden = false;
     navUI();
     window.scrollTo(0, 0);
+    const yt = youtubeRoute(u3);
+    if (yt) {
+      youtubePage(yt, loadPlayer);
+      return;
+    }
     const key = opt.mode + ":" + opt.images + ":" + u3.href.split("#")[0];
     if (force) cache.remove(key);
     const prev = cache.get(key);
@@ -2075,11 +2275,15 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     prefs[k2] = e.target.checked;
     persist();
     theme();
-    if (k2 === "images" && current) visitPage(current);
+    if (k2 === "images" && current && !youtubeRoute(current)) visitPage(current);
   });
   document.addEventListener("submit", (e) => {
     e.preventDefault();
     const f = e.target;
+    if (f.id === "ytForm") {
+      onYTSubmit();
+      return;
+    }
     if (f.id === "pinForm") {
       const u3 = asUrl(f.elements.url.value);
       if (!u3) {
@@ -2106,6 +2310,9 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     const k2 = el.dataset.action, id = el.dataset.id, i = Number(id);
     if (["language", "settings", "directory", "about", "mode", "history", "shortcuts", "new"].includes(k2)) return renderPanel(k2);
     switch (k2) {
+      case "playYT":
+        showYTPlayer(youtubeRoute(current));
+        break;
       case "close":
         panel.close();
         break;
@@ -2119,7 +2326,7 @@ Please report this to https://github.com/markedjs/marked.`, e) {
         persist();
         render();
         panel.close();
-        if (current && !$2("#notice").hidden) visitPage(current);
+        if (current && (!$2("#notice").hidden || !ytPanel.hidden)) visitPage(current);
         break;
       case "choose":
         panel.close();
@@ -2184,7 +2391,7 @@ Please report this to https://github.com/markedjs/marked.`, e) {
         if (index < sequence.length - 1) newURL(sequence[++index], true);
         break;
       case "reload":
-        if (current) visitPage(current, true);
+        if (current) visitPage(current, true, !!$2("#ytPlayer"));
         break;
       case "other":
         mode(prefs.mode === "reader" ? "page" : "reader");
